@@ -1,0 +1,5535 @@
+{
+	"/v2/instagram/creator": {
+		"query": {
+			"handle": "example",
+			"include": "account,posts,followers,following,email,ai,similar,tagged,highlights,about"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "example id",
+					"username": "example username",
+					"full_name": "example full name",
+					"biography": "example biography",
+					"bio_mentions": [
+						"example bio mention"
+					],
+					"bio_hashtags": [
+						"example bio hashtag"
+					],
+					"followers": 12,
+					"following": 12,
+					"posts": 12,
+					"posts_read_at": "example posts read at",
+					"approximate_counts": [
+						"followers"
+					],
+					"is_verified": true,
+					"is_private": true,
+					"account_type": "personal",
+					"category": "example category",
+					"avatar_url": "https://example.com/avatar_url",
+					"links": [
+						{
+							"url": "https://example.com/url",
+							"title": "example title"
+						}
+					],
+					"pronouns": [
+						"example pronoun"
+					],
+					"has_reels": true,
+					"threads_username": "example threads username",
+					"facebook_page": {
+						"id": "example id",
+						"name": "example name"
+					},
+					"embeds_disabled": true,
+					"restriction": "example restriction",
+					"fbid": "example fbid"
+				},
+				"posts": {
+					"items": [
+						{
+							"id": "example id",
+							"shortcode": "example shortcode",
+							"url": "https://example.com/url",
+							"posted_at": "example posted at",
+							"kind": "image",
+							"product_type": "example product type",
+							"caption": "example caption",
+							"caption_edited": true,
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"alt_text": "example alt text",
+							"likes": 12,
+							"likes_hidden": true,
+							"comments": 12,
+							"views": 12,
+							"views_read_at": "2026-01-02T03:04:05Z",
+							"counts_read_at": "2026-01-02T03:04:05Z",
+							"shares": 12,
+							"reposts": 12,
+							"facebook_likes": 12,
+							"facebook_comments": 12,
+							"comments_disabled": true,
+							"is_pinned": true,
+							"is_paid_partnership": true,
+							"paid_partners": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"ai_label": "example ai label",
+							"liked_by": [
+								"example liked by"
+							],
+							"topics": [
+								"example topic"
+							],
+							"owner": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at",
+								"followers": 12
+							},
+							"coauthors": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"tagged": [
+								{
+									"account": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"x": 12,
+									"y": 12
+								}
+							],
+							"location": {
+								"id": "example id",
+								"name": "example name",
+								"lat": 12,
+								"lng": 12
+							},
+							"audio": {
+								"id": "example id",
+								"title": "example title",
+								"artist": "example artist",
+								"is_original": true
+							},
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"video_duration": 12,
+							"media": [
+								{
+									"kind": "image",
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12,
+									"duration": 12
+								}
+							],
+							"largest_video": {
+								"video_url": "https://example.com/video_url",
+								"audio_url": "https://example.com/audio_url",
+								"width": 12,
+								"height": 12
+							},
+							"preview_comments": [
+								{
+									"id": "example id",
+									"text": "example text",
+									"posted_at": "example posted at",
+									"likes": 12,
+									"author": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"gif_url": "https://example.com/gif_url"
+								}
+							]
+						},
+						{
+							"id": "example id",
+							"shortcode": "example shortcode",
+							"url": "https://example.com/url",
+							"posted_at": "example posted at",
+							"kind": "image",
+							"product_type": "example product type",
+							"caption": "example caption",
+							"caption_edited": true,
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"alt_text": "example alt text",
+							"likes": 12,
+							"likes_hidden": true,
+							"comments": 12,
+							"views": 12,
+							"views_read_at": "2026-01-02T03:04:05Z",
+							"counts_read_at": "2026-01-02T03:04:05Z",
+							"shares": 12,
+							"reposts": 12,
+							"facebook_likes": 12,
+							"facebook_comments": 12,
+							"comments_disabled": true,
+							"is_pinned": true,
+							"is_paid_partnership": true,
+							"paid_partners": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"ai_label": "example ai label",
+							"liked_by": [
+								"example liked by"
+							],
+							"topics": [
+								"example topic"
+							],
+							"owner": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at",
+								"followers": 12
+							},
+							"coauthors": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"tagged": [
+								{
+									"account": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"x": 12,
+									"y": 12
+								}
+							],
+							"location": {
+								"id": "example id",
+								"name": "example name",
+								"lat": 12,
+								"lng": 12
+							},
+							"audio": {
+								"id": "example id",
+								"title": "example title",
+								"artist": "example artist",
+								"is_original": true
+							},
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"video_duration": 12,
+							"media": [
+								{
+									"kind": "image",
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12,
+									"duration": 12
+								}
+							],
+							"largest_video": {
+								"video_url": "https://example.com/video_url",
+								"audio_url": "https://example.com/audio_url",
+								"width": 12,
+								"height": 12
+							},
+							"preview_comments": [
+								{
+									"id": "example id",
+									"text": "example text",
+									"posted_at": "example posted at",
+									"likes": 12,
+									"author": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"gif_url": "https://example.com/gif_url"
+								}
+							]
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"followers": {
+					"items": [
+						{
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						},
+						{
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"following": {
+					"items": [
+						{
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						},
+						{
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"email": {
+					"outcome": "found",
+					"reason": "account_not_found",
+					"best_email": "name@example.com",
+					"subject": {
+						"profile_id": 12,
+						"linked_profile_ids": [
+							12
+						],
+						"kind": "creator",
+						"private": true,
+						"display_name": "example display name",
+						"primary": {
+							"platform": "instagram",
+							"handle": "example handle"
+						}
+					},
+					"emails": [
+						{
+							"address": "example address",
+							"rank": 12,
+							"type": "business",
+							"contactable": true,
+							"confidence": 12,
+							"owner": "subject",
+							"status": "active",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							],
+							"verification": {
+								"mx": "present",
+								"smtp": "deliverable",
+								"checked_at": "example checked at"
+							},
+							"shared_with": 12,
+							"first_seen_at": "example first seen at",
+							"last_seen_at": "example last seen at",
+							"person": 12,
+							"grade": "valid",
+							"found": "published",
+							"smtp": "deliverable",
+							"basis": "printed",
+							"kind": "work"
+						}
+					],
+					"handles": {
+						"example": [
+							{
+								"handle": "example handle",
+								"url": "https://example.com/url",
+								"link": "input",
+								"confidence": 12,
+								"tracked": true,
+								"evidence": [
+									{
+										"url": "https://example.com/url",
+										"where": "ig_bio",
+										"quote": "example quote",
+										"kind": "input",
+										"hops": 12,
+										"seen_at": "example seen at"
+									}
+								]
+							}
+						]
+					},
+					"websites": [
+						{
+							"url": "https://example.com/url",
+							"kind": "own_site",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"link_pages": [
+						{
+							"url": "https://example.com/url",
+							"host": "example host",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"phones": [
+						{
+							"number": "example number",
+							"e164": "example e164",
+							"type": "business",
+							"contactable": true,
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"run": {
+						"level": "fast",
+						"freshness": "stored",
+						"budget_ms": 12,
+						"elapsed_ms": 12,
+						"partial": true,
+						"partial_reason": "pages_cut_by_budget",
+						"pages_cut": 12,
+						"stored": {
+							"hit": true,
+							"read_ms": 12,
+							"last_run_at": "example last run at",
+							"last_run_level": "fast"
+						},
+						"pages_read": 12,
+						"pages": [
+							{
+								"url": "https://example.com/url",
+								"why": "own_profile",
+								"outcome": "ok",
+								"status": 12,
+								"ms": 12
+							}
+						],
+						"ai_calls": [
+							{
+								"model": "example model",
+								"purpose": "adjudicate_ownership",
+								"fresh_input_tokens": 12,
+								"cache_read_tokens": 12,
+								"cache_write_tokens": 12,
+								"output_tokens": 12,
+								"cost_usd": 12
+							}
+						],
+						"search_calls": [
+							{
+								"engine": "google",
+								"query": "example query",
+								"cost_usd": 12
+							}
+						],
+						"cost_usd": 12,
+						"skipped": [
+							{
+								"step": "example step",
+								"reason": "budget",
+								"place": "profile",
+								"count": 12
+							}
+						],
+						"engine_version": "example engine version"
+					},
+					"domain": "example domain",
+					"company": {
+						"name": "example name",
+						"domain": "example domain",
+						"country": "example country",
+						"profile_id": 12,
+						"confidence": 12
+					},
+					"others": [
+						{
+							"name": "example name",
+							"domain": "example domain",
+							"country": "example country",
+							"profile_id": 12,
+							"confidence": 12
+						}
+					],
+					"mail": {
+						"dns": "mx_present",
+						"provider": "example provider",
+						"mx": [
+							"example mx"
+						],
+						"catch_all": true
+					},
+					"pattern": {
+						"pattern": "example pattern",
+						"support": 12,
+						"total": 12,
+						"examples": [
+							"example example"
+						]
+					},
+					"contact_form": "example contact form",
+					"people": [
+						{
+							"asked": 12,
+							"full_name": "example full name",
+							"title": "example title",
+							"matched_by": "name",
+							"page": "example page"
+						}
+					],
+					"candidates": [
+						{
+							"address": "example address",
+							"rank": 12,
+							"person": 12,
+							"pattern": "example pattern",
+							"grade": "valid",
+							"confidence": 12,
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							],
+							"smtp": "deliverable",
+							"basis": "checked",
+							"pattern_source": "site",
+							"kind": "work"
+						}
+					]
+				},
+				"ai": {
+					"entity_type": "individual_creator",
+					"account_role": "creator",
+					"category_ids": [
+						"example category id"
+					],
+					"sub_niches": [
+						"example sub niche"
+					],
+					"commercial_intent": "example commercial intent",
+					"brand_safety": "example brand safety",
+					"gender": "example gender",
+					"age_range": "example age range",
+					"country": "example country",
+					"primary_language": "example primary language",
+					"tagline": "example tagline",
+					"bio_summary": "example bio summary",
+					"content_summary": "example content summary",
+					"primary_niche": "art_design",
+					"columns": {
+						"display_name_clean": "example display name clean",
+						"greeting_name": "example greeting name",
+						"first_name": "example first name",
+						"last_name": "example last name",
+						"person_name": "example person name",
+						"greeting_name_latin": "example greeting name latin",
+						"name_source": "display_name",
+						"account_kind": "person",
+						"is_creator": true,
+						"country": "example country",
+						"region": "example region",
+						"city": "example city",
+						"primary_language": "example primary language",
+						"languages": [
+							"example language"
+						],
+						"gender": "female",
+						"age_range": "13_17",
+						"birth_year": 12,
+						"is_minor": true,
+						"life_stage": [
+							"student"
+						],
+						"children_in_posts": true,
+						"professions": [
+							"physician"
+						],
+						"profession_title": "example profession title",
+						"deal_signals": [
+							"bio_invites_collabs"
+						],
+						"brand_deal_stance": "open_paid",
+						"sponsored_post_share": 12,
+						"ambassador_of": [
+							"example ambassador of"
+						],
+						"recent_brand_partners": [
+							"example recent brand partner"
+						],
+						"contact_channels": [
+							"email"
+						],
+						"represented_by": "example represented by",
+						"sells_own": [
+							"physical_products"
+						],
+						"link_platforms": [
+							"youtube"
+						],
+						"primary_category": "example primary category",
+						"categories": [
+							"example categorie"
+						],
+						"sub_keywords": [
+							"example sub keyword"
+						],
+						"product_categories": [
+							"example product categorie"
+						],
+						"tagline": "example tagline",
+						"summary": "example summary",
+						"content_formats": [
+							"tutorial_or_explainer"
+						],
+						"brand_safety": "safe",
+						"religious_content": true,
+						"political_content": true,
+						"face_presence": "self_on_camera",
+						"production_quality": "professional",
+						"visual_style": [
+							"minimal"
+						],
+						"field_sources": {
+							"example": "example example"
+						},
+						"enrichment_version": "example enrichment version",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"models": [
+							"example model"
+						]
+					}
+				},
+				"similar": [
+					{
+						"id": "example id",
+						"username": "example username",
+						"full_name": "example full name",
+						"is_verified": true,
+						"is_private": true,
+						"avatar_url": "https://example.com/avatar_url",
+						"latest_story_at": "example latest story at"
+					}
+				],
+				"tagged": {
+					"items": [
+						{
+							"id": "example id",
+							"shortcode": "example shortcode",
+							"url": "https://example.com/url",
+							"posted_at": "example posted at",
+							"kind": "image",
+							"product_type": "example product type",
+							"caption": "example caption",
+							"caption_edited": true,
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"alt_text": "example alt text",
+							"likes": 12,
+							"likes_hidden": true,
+							"comments": 12,
+							"views": 12,
+							"views_read_at": "2026-01-02T03:04:05Z",
+							"counts_read_at": "2026-01-02T03:04:05Z",
+							"shares": 12,
+							"reposts": 12,
+							"facebook_likes": 12,
+							"facebook_comments": 12,
+							"comments_disabled": true,
+							"is_pinned": true,
+							"is_paid_partnership": true,
+							"paid_partners": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"ai_label": "example ai label",
+							"liked_by": [
+								"example liked by"
+							],
+							"topics": [
+								"example topic"
+							],
+							"owner": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at",
+								"followers": 12
+							},
+							"coauthors": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"tagged": [
+								{
+									"account": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"x": 12,
+									"y": 12
+								}
+							],
+							"location": {
+								"id": "example id",
+								"name": "example name",
+								"lat": 12,
+								"lng": 12
+							},
+							"audio": {
+								"id": "example id",
+								"title": "example title",
+								"artist": "example artist",
+								"is_original": true
+							},
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"video_duration": 12,
+							"media": [
+								{
+									"kind": "image",
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12,
+									"duration": 12
+								}
+							],
+							"largest_video": {
+								"video_url": "https://example.com/video_url",
+								"audio_url": "https://example.com/audio_url",
+								"width": 12,
+								"height": 12
+							},
+							"preview_comments": [
+								{
+									"id": "example id",
+									"text": "example text",
+									"posted_at": "example posted at",
+									"likes": 12,
+									"author": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"gif_url": "https://example.com/gif_url"
+								}
+							]
+						},
+						{
+							"id": "example id",
+							"shortcode": "example shortcode",
+							"url": "https://example.com/url",
+							"posted_at": "example posted at",
+							"kind": "image",
+							"product_type": "example product type",
+							"caption": "example caption",
+							"caption_edited": true,
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"alt_text": "example alt text",
+							"likes": 12,
+							"likes_hidden": true,
+							"comments": 12,
+							"views": 12,
+							"views_read_at": "2026-01-02T03:04:05Z",
+							"counts_read_at": "2026-01-02T03:04:05Z",
+							"shares": 12,
+							"reposts": 12,
+							"facebook_likes": 12,
+							"facebook_comments": 12,
+							"comments_disabled": true,
+							"is_pinned": true,
+							"is_paid_partnership": true,
+							"paid_partners": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"ai_label": "example ai label",
+							"liked_by": [
+								"example liked by"
+							],
+							"topics": [
+								"example topic"
+							],
+							"owner": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at",
+								"followers": 12
+							},
+							"coauthors": [
+								{
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							],
+							"tagged": [
+								{
+									"account": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"x": 12,
+									"y": 12
+								}
+							],
+							"location": {
+								"id": "example id",
+								"name": "example name",
+								"lat": 12,
+								"lng": 12
+							},
+							"audio": {
+								"id": "example id",
+								"title": "example title",
+								"artist": "example artist",
+								"is_original": true
+							},
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"video_duration": 12,
+							"media": [
+								{
+									"kind": "image",
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12,
+									"duration": 12
+								}
+							],
+							"largest_video": {
+								"video_url": "https://example.com/video_url",
+								"audio_url": "https://example.com/audio_url",
+								"width": 12,
+								"height": 12
+							},
+							"preview_comments": [
+								{
+									"id": "example id",
+									"text": "example text",
+									"posted_at": "example posted at",
+									"likes": 12,
+									"author": {
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									},
+									"gif_url": "https://example.com/gif_url"
+								}
+							]
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"highlights": [
+					{
+						"id": "example id",
+						"title": "example title",
+						"cover_url": "https://example.com/cover_url",
+						"owner": {
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						},
+						"story_count": 12,
+						"stories": [
+							{
+								"id": "example id",
+								"shortcode": "example shortcode",
+								"posted_at": "example posted at",
+								"expires_at": "example expires at",
+								"kind": "image",
+								"media_url": "https://example.com/media_url",
+								"video_duration": 12,
+								"mentions": [
+									{
+										"username": "example username",
+										"full_name": "example full name"
+									}
+								],
+								"link": "https://example.com/link",
+								"hashtags": [
+									"example hashtag"
+								],
+								"location": {
+									"id": "example id",
+									"name": "example name",
+									"lat": 12,
+									"lng": 12
+								},
+								"shared_post": {
+									"shortcode": "example shortcode",
+									"kind": "reel"
+								},
+								"music": {
+									"title": "example title",
+									"artist": "example artist"
+								},
+								"is_paid_partnership": true,
+								"paid_partners": [
+									{
+										"id": "example id",
+										"username": "example username",
+										"full_name": "example full name",
+										"is_verified": true,
+										"is_private": true,
+										"avatar_url": "https://example.com/avatar_url",
+										"latest_story_at": "example latest story at"
+									}
+								],
+								"alt_text": "example alt text",
+								"thumbnail_url": "https://example.com/thumbnail_url",
+								"owner": {
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								},
+								"reshared_from": {
+									"id": "example id",
+									"username": "example username",
+									"full_name": "example full name",
+									"is_verified": true,
+									"is_private": true,
+									"avatar_url": "https://example.com/avatar_url",
+									"latest_story_at": "example latest story at"
+								}
+							}
+						]
+					}
+				],
+				"about": {
+					"joined_on": "example joined on",
+					"based_in": "example based in",
+					"former_usernames": 12,
+					"is_verified": true,
+					"verified_on": "example verified on",
+					"shared_follower_profiles": 12,
+					"has_active_ads": true
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "posts",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "followers",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "following",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "email",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "ai",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "similar",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "tagged",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "highlights",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "about",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/instagram/post": {
+		"query": {
+			"url": "example",
+			"include": "post,comments,likers,views"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "example id",
+					"shortcode": "example shortcode",
+					"url": "https://example.com/url",
+					"posted_at": "example posted at",
+					"kind": "image",
+					"product_type": "example product type",
+					"caption": "example caption",
+					"caption_edited": true,
+					"hashtags": [
+						"example hashtag"
+					],
+					"mentions": [
+						"example mention"
+					],
+					"alt_text": "example alt text",
+					"likes": 12,
+					"likes_hidden": true,
+					"comments": 12,
+					"views": 12,
+					"views_read_at": "2026-01-02T03:04:05Z",
+					"counts_read_at": "2026-01-02T03:04:05Z",
+					"shares": 12,
+					"reposts": 12,
+					"facebook_likes": 12,
+					"facebook_comments": 12,
+					"comments_disabled": true,
+					"is_pinned": true,
+					"is_paid_partnership": true,
+					"paid_partners": [
+						{
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						}
+					],
+					"ai_label": "example ai label",
+					"liked_by": [
+						"example liked by"
+					],
+					"topics": [
+						"example topic"
+					],
+					"owner": {
+						"id": "example id",
+						"username": "example username",
+						"full_name": "example full name",
+						"is_verified": true,
+						"is_private": true,
+						"avatar_url": "https://example.com/avatar_url",
+						"latest_story_at": "example latest story at",
+						"followers": 12
+					},
+					"coauthors": [
+						{
+							"id": "example id",
+							"username": "example username",
+							"full_name": "example full name",
+							"is_verified": true,
+							"is_private": true,
+							"avatar_url": "https://example.com/avatar_url",
+							"latest_story_at": "example latest story at"
+						}
+					],
+					"tagged": [
+						{
+							"account": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at"
+							},
+							"x": 12,
+							"y": 12
+						}
+					],
+					"location": {
+						"id": "example id",
+						"name": "example name",
+						"lat": 12,
+						"lng": 12
+					},
+					"audio": {
+						"id": "example id",
+						"title": "example title",
+						"artist": "example artist",
+						"is_original": true
+					},
+					"thumbnail_url": "https://example.com/thumbnail_url",
+					"video_duration": 12,
+					"media": [
+						{
+							"kind": "image",
+							"url": "https://example.com/url",
+							"width": 12,
+							"height": 12,
+							"duration": 12
+						}
+					],
+					"largest_video": {
+						"video_url": "https://example.com/video_url",
+						"audio_url": "https://example.com/audio_url",
+						"width": 12,
+						"height": 12
+					},
+					"preview_comments": [
+						{
+							"id": "example id",
+							"text": "example text",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at"
+							},
+							"gif_url": "https://example.com/gif_url"
+						}
+					]
+				},
+				"comments": {
+					"items": [
+						{
+							"id": "example id",
+							"text": "example text",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at"
+							},
+							"gif_url": "https://example.com/gif_url"
+						},
+						{
+							"id": "example id",
+							"text": "example text",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"full_name": "example full name",
+								"is_verified": true,
+								"is_private": true,
+								"avatar_url": "https://example.com/avatar_url",
+								"latest_story_at": "example latest story at"
+							},
+							"gif_url": "https://example.com/gif_url"
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"likers": [
+					{
+						"id": "example id",
+						"username": "example username",
+						"full_name": "example full name",
+						"is_verified": true,
+						"is_private": true,
+						"avatar_url": "https://example.com/avatar_url",
+						"latest_story_at": "example latest story at"
+					}
+				],
+				"views": {
+					"count": 12
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "post",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "comments",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "likers",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "views",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/company": {
+		"query": {
+			"handle": "example",
+			"include": "account,posts,jobs,job_count,ads,people"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "example id",
+					"urn": "example urn",
+					"handle": "example handle",
+					"url": "https://example.com/url",
+					"name": "example name",
+					"about": "example about",
+					"industry": "example industry",
+					"size": "example size",
+					"size_min": 12,
+					"size_max": 12,
+					"associated_members": 12,
+					"headquarters": "example headquarters",
+					"country": "example country",
+					"company_type": "example company type",
+					"founded_year": 12,
+					"specialties": [
+						"example specialtie"
+					],
+					"website": "example website",
+					"logo_url": "https://example.com/logo_url",
+					"followers": 12,
+					"affiliated_pages": [
+						{
+							"handle": "example handle",
+							"kind": "company",
+							"url": "https://example.com/url",
+							"name": "example name",
+							"industry": "example industry",
+							"location": "example location",
+							"logo_url": "https://example.com/logo_url"
+						}
+					]
+				},
+				"posts": {
+					"company": {
+						"id": "example id",
+						"urn": "example urn",
+						"handle": "example handle",
+						"url": "https://example.com/url",
+						"name": "example name",
+						"about": "example about",
+						"industry": "example industry",
+						"size": "example size",
+						"size_min": 12,
+						"size_max": 12,
+						"associated_members": 12,
+						"headquarters": "example headquarters",
+						"country": "example country",
+						"company_type": "example company type",
+						"founded_year": 12,
+						"specialties": [
+							"example specialtie"
+						],
+						"website": "example website",
+						"logo_url": "https://example.com/logo_url",
+						"followers": 12,
+						"affiliated_pages": [
+							{
+								"handle": "example handle",
+								"kind": "company",
+								"url": "https://example.com/url",
+								"name": "example name",
+								"industry": "example industry",
+								"location": "example location",
+								"logo_url": "https://example.com/logo_url"
+							}
+						]
+					},
+					"posts": [
+						{
+							"id": "example id",
+							"urn": "example urn",
+							"url": "https://example.com/url",
+							"shown_as": "post",
+							"author": {
+								"kind": "member",
+								"handle": "example handle",
+								"url": "https://example.com/url",
+								"name": "example name"
+							},
+							"text": "example text",
+							"posted_at": "example posted at",
+							"reposted_at": "example reposted at",
+							"format": "text",
+							"reactions": 12,
+							"comments": 12,
+							"hashtags": [
+								"example hashtag"
+							],
+							"image_url": "https://example.com/image_url"
+						}
+					],
+					"stats": {
+						"engagement_rate_mean": 12,
+						"posts_per_week": 12,
+						"top_post": {
+							"id": "example id",
+							"url": "https://example.com/url",
+							"engagement": 12
+						},
+						"formats": [
+							{
+								"format": "example format",
+								"count": 12,
+								"share": 12
+							}
+						],
+						"posts_read": 12,
+						"own_posts": 12,
+						"reposts": 12,
+						"oldest_posted_at": "example oldest posted at",
+						"newest_posted_at": "example newest posted at",
+						"status": "complete"
+					}
+				},
+				"jobs": {
+					"items": [
+						{
+							"id": "example id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"company": {
+								"id": "example id",
+								"handle": "example handle",
+								"name": "example name"
+							},
+							"location": "example location",
+							"posted_on": "example posted on",
+							"insight": "example insight"
+						},
+						{
+							"id": "example id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"company": {
+								"id": "example id",
+								"handle": "example handle",
+								"name": "example name"
+							},
+							"location": "example location",
+							"posted_on": "example posted on",
+							"insight": "example insight"
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"job_count": {
+					"company_id": "example company id",
+					"count": 12,
+					"count_at_least": true
+				},
+				"ads": {
+					"items": [
+						{
+							"id": "example id",
+							"url": "https://example.com/url",
+							"advertiser": {
+								"kind": "company",
+								"id": "example id",
+								"handle": "example handle",
+								"name": "example name",
+								"url": "https://example.com/url",
+								"logo_url": "https://example.com/logo_url"
+							},
+							"paid_by": "example paid by",
+							"format": "example format",
+							"creative_type": "example creative type",
+							"headline": "example headline",
+							"text": "example text",
+							"text_truncated": true,
+							"media_urls": [
+								"https://example.com/media_url"
+							],
+							"video_url": "https://example.com/video_url",
+							"image_urls": [
+								"https://example.com/image_url"
+							],
+							"destination_urls": [
+								"https://example.com/destination_url"
+							],
+							"started_on": "example started on",
+							"ended_on": "example ended on",
+							"impressions": {
+								"label": "example label",
+								"min": 12,
+								"max": 12,
+								"by_country": [
+									{
+										"country": "example country",
+										"share": "example share",
+										"percent": 12
+									}
+								]
+							},
+							"targeting": {
+								"languages": {
+									"includes": [
+										"example include"
+									],
+									"excludes": [
+										"example exclude"
+									]
+								},
+								"locations": {
+									"includes": [
+										"example include"
+									],
+									"excludes": [
+										"example exclude"
+									]
+								},
+								"audience": {
+									"targeted": true,
+									"excluded": true
+								},
+								"demographic": {
+									"targeted": true,
+									"excluded": true
+								},
+								"company": {
+									"targeted": true,
+									"excluded": true
+								},
+								"education": {
+									"targeted": true,
+									"excluded": true
+								},
+								"job": {
+									"targeted": true,
+									"excluded": true
+								},
+								"member_interests_and_traits": {
+									"targeted": true,
+									"excluded": true
+								}
+							},
+							"detail_read": true
+						},
+						{
+							"id": "example id",
+							"url": "https://example.com/url",
+							"advertiser": {
+								"kind": "company",
+								"id": "example id",
+								"handle": "example handle",
+								"name": "example name",
+								"url": "https://example.com/url",
+								"logo_url": "https://example.com/logo_url"
+							},
+							"paid_by": "example paid by",
+							"format": "example format",
+							"creative_type": "example creative type",
+							"headline": "example headline",
+							"text": "example text",
+							"text_truncated": true,
+							"media_urls": [
+								"https://example.com/media_url"
+							],
+							"video_url": "https://example.com/video_url",
+							"image_urls": [
+								"https://example.com/image_url"
+							],
+							"destination_urls": [
+								"https://example.com/destination_url"
+							],
+							"started_on": "example started on",
+							"ended_on": "example ended on",
+							"impressions": {
+								"label": "example label",
+								"min": 12,
+								"max": 12,
+								"by_country": [
+									{
+										"country": "example country",
+										"share": "example share",
+										"percent": 12
+									}
+								]
+							},
+							"targeting": {
+								"languages": {
+									"includes": [
+										"example include"
+									],
+									"excludes": [
+										"example exclude"
+									]
+								},
+								"locations": {
+									"includes": [
+										"example include"
+									],
+									"excludes": [
+										"example exclude"
+									]
+								},
+								"audience": {
+									"targeted": true,
+									"excluded": true
+								},
+								"demographic": {
+									"targeted": true,
+									"excluded": true
+								},
+								"company": {
+									"targeted": true,
+									"excluded": true
+								},
+								"education": {
+									"targeted": true,
+									"excluded": true
+								},
+								"job": {
+									"targeted": true,
+									"excluded": true
+								},
+								"member_interests_and_traits": {
+									"targeted": true,
+									"excluded": true
+								}
+							},
+							"detail_read": true
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"people": {
+					"items": [
+						{
+							"handle": "example handle",
+							"url": "https://example.com/url",
+							"name": "example name",
+							"headline": "example headline",
+							"location": "example location",
+							"match": "company_page"
+						},
+						{
+							"handle": "example handle",
+							"url": "https://example.com/url",
+							"name": "example name",
+							"headline": "example headline",
+							"location": "example location",
+							"match": "company_page"
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "posts",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "jobs",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "job_count",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "ads",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "people",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/job": {
+		"query": {
+			"id": "example",
+			"include": "job"
+		},
+		"answer": {
+			"data": {
+				"job": {
+					"id": "example id",
+					"url": "https://example.com/url",
+					"title": "example title",
+					"company": {
+						"id": "example id",
+						"handle": "example handle",
+						"name": "example name"
+					},
+					"location": "example location",
+					"posted_at": "example posted at",
+					"posted_at_approximate": true,
+					"posted_text": "example posted text",
+					"employment_type": "example employment type",
+					"seniority_level": "example seniority level",
+					"industries": "example industries",
+					"description": "example description",
+					"applicants": 12,
+					"applicants_over": 12,
+					"applicants_under": 12,
+					"applicants_text": "example applicants text",
+					"closed": true,
+					"closed_seen_at": "example closed seen at"
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "job",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/person": {
+		"query": {
+			"handle": "example",
+			"include": "profile"
+		},
+		"answer": {
+			"data": {
+				"profile": {
+					"id": "example id",
+					"urn": "example urn",
+					"handle": "example handle",
+					"url": "https://example.com/url",
+					"name": "example name",
+					"headline": "example headline",
+					"about": "example about",
+					"badges": [
+						"example badge"
+					],
+					"location": "example location",
+					"country": "example country",
+					"followers": 12,
+					"connections": 12,
+					"connections_exact": true,
+					"current_company": {
+						"name": "example name",
+						"handle": "example handle"
+					},
+					"photo_url": "https://example.com/photo_url"
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "profile",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/post": {
+		"query": {
+			"url": "example",
+			"include": "post,author"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "example id",
+					"urn": "example urn",
+					"url": "https://example.com/url",
+					"text": "example text",
+					"posted_at": "example posted at",
+					"edited": true,
+					"format": "text",
+					"reactions": 12,
+					"comments": 12,
+					"hashtags": [
+						"example hashtag"
+					],
+					"images": [
+						"https://example.com/image"
+					],
+					"video": {
+						"poster_url": "https://example.com/poster_url",
+						"url": "https://example.com/url",
+						"aspect_ratio": 12
+					},
+					"author": {
+						"kind": "example kind",
+						"id": "example id",
+						"handle": "example handle",
+						"url": "https://example.com/url",
+						"name": "example name",
+						"headline": "example headline",
+						"photo_url": "https://example.com/photo_url"
+					},
+					"first_comments": [
+						{
+							"id": "example id",
+							"urn": "example urn",
+							"text": "example text",
+							"commented_at": "example commented at",
+							"reactions": 12,
+							"author": {
+								"kind": "member",
+								"handle": "example handle",
+								"url": "https://example.com/url",
+								"name": "example name"
+							}
+						}
+					]
+				},
+				"author": {
+					"id": "example id",
+					"urn": "example urn",
+					"handle": "example handle",
+					"url": "https://example.com/url",
+					"name": "example name",
+					"about": "example about",
+					"industry": "example industry",
+					"size": "example size",
+					"size_min": 12,
+					"size_max": 12,
+					"associated_members": 12,
+					"headquarters": "example headquarters",
+					"country": "example country",
+					"company_type": "example company type",
+					"founded_year": 12,
+					"specialties": [
+						"example specialtie"
+					],
+					"website": "example website",
+					"logo_url": "https://example.com/logo_url",
+					"followers": 12,
+					"affiliated_pages": [
+						{
+							"handle": "example handle",
+							"kind": "company",
+							"url": "https://example.com/url",
+							"name": "example name",
+							"industry": "example industry",
+							"location": "example location",
+							"logo_url": "https://example.com/logo_url"
+						}
+					]
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "post",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "author",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/meta_ads/ad": {
+		"query": {
+			"id": "example",
+			"include": "ad"
+		},
+		"answer": {
+			"data": {
+				"ad": {
+					"ad_archive_id": "example ad archive id",
+					"url": "https://example.com/url",
+					"advertiser": {
+						"page_id": "example page id",
+						"name": "example name",
+						"username": "example username",
+						"url": "https://example.com/url",
+						"avatar_url": "https://example.com/avatar_url",
+						"category": "example category",
+						"likes": 12,
+						"is_deleted": true
+					},
+					"posted_as": {
+						"page_id": "example page id",
+						"name": "example name",
+						"username": "example username",
+						"url": "https://example.com/url",
+						"avatar_url": "https://example.com/avatar_url",
+						"category": "example category",
+						"likes": 12,
+						"is_deleted": true
+					},
+					"partner": {
+						"page_id": "example page id",
+						"name": "example name",
+						"username": "example username",
+						"url": "https://example.com/url",
+						"avatar_url": "https://example.com/avatar_url",
+						"category": "example category",
+						"likes": 12,
+						"is_deleted": true
+					},
+					"is_active": true,
+					"started_at": "example started at",
+					"ended_at": "example ended at",
+					"days_active": 12,
+					"display_format": "example display format",
+					"body": "example body",
+					"body_template": "example body template",
+					"title": "example title",
+					"link_url": "https://example.com/link_url",
+					"link_domain": "example link domain",
+					"link_caption": "example link caption",
+					"link_description": "example link description",
+					"link_description_template": "example link description template",
+					"call_to_action": "example call to action",
+					"call_to_action_type": "example call to action type",
+					"platforms": [
+						"example platform"
+					],
+					"categories": [
+						"example categorie"
+					],
+					"countries": [
+						"example countrie"
+					],
+					"collation_id": "example collation id",
+					"collation_count": 12,
+					"paid_for_by": "example paid for by",
+					"disclaimer": {
+						"phone": "example phone",
+						"email": "name@example.com",
+						"website": "example website",
+						"address": "example address",
+						"confirmed_by": "example confirmed by",
+						"submitted_on": "example submitted on"
+					},
+					"spend": "example spend",
+					"currency": "example currency",
+					"impressions": "example impressions",
+					"reach": "example reach",
+					"gated_type": "example gated type",
+					"digitally_created": true,
+					"creatives": [
+						{
+							"kind": "image",
+							"image_url": "https://example.com/image_url",
+							"video_url": "https://example.com/video_url",
+							"preview_image_url": "https://example.com/preview_image_url",
+							"title": "example title",
+							"body": "example body",
+							"link_url": "https://example.com/link_url",
+							"link_description": "example link description",
+							"call_to_action": "example call to action",
+							"call_to_action_type": "example call to action type"
+						}
+					]
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "ad",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/meta_ads/advertiser": {
+		"query": {
+			"name": "example",
+			"include": "advertiser,ads"
+		},
+		"answer": {
+			"data": {
+				"advertiser": {
+					"page_id": "example page id",
+					"name": "example name",
+					"username": "example username",
+					"url": "https://example.com/url",
+					"avatar_url": "https://example.com/avatar_url",
+					"category": "example category",
+					"likes": 12,
+					"is_verified": true,
+					"instagram": {
+						"username": "example username",
+						"followers": 12,
+						"is_verified": true
+					},
+					"is_deleted": true,
+					"ads_tallied": 12,
+					"active_ads_tallied": 12,
+					"ads_counted": 12,
+					"active_ads_counted": 12,
+					"ads_counted_at": "example ads counted at",
+					"last_crawled_at": "example last crawled at"
+				},
+				"ads": {
+					"items": [
+						{
+							"ad_archive_id": "example ad archive id",
+							"url": "https://example.com/url",
+							"advertiser": {
+								"page_id": "example page id",
+								"name": "example name",
+								"username": "example username",
+								"url": "https://example.com/url",
+								"avatar_url": "https://example.com/avatar_url",
+								"category": "example category",
+								"likes": 12,
+								"is_deleted": true
+							},
+							"posted_as": {
+								"page_id": "example page id",
+								"name": "example name",
+								"username": "example username",
+								"url": "https://example.com/url",
+								"avatar_url": "https://example.com/avatar_url",
+								"category": "example category",
+								"likes": 12,
+								"is_deleted": true
+							},
+							"partner": {
+								"page_id": "example page id",
+								"name": "example name",
+								"username": "example username",
+								"url": "https://example.com/url",
+								"avatar_url": "https://example.com/avatar_url",
+								"category": "example category",
+								"likes": 12,
+								"is_deleted": true
+							},
+							"is_active": true,
+							"started_at": "example started at",
+							"ended_at": "example ended at",
+							"days_active": 12,
+							"display_format": "example display format",
+							"body": "example body",
+							"body_template": "example body template",
+							"title": "example title",
+							"link_url": "https://example.com/link_url",
+							"link_domain": "example link domain",
+							"link_caption": "example link caption",
+							"link_description": "example link description",
+							"link_description_template": "example link description template",
+							"call_to_action": "example call to action",
+							"call_to_action_type": "example call to action type",
+							"platforms": [
+								"example platform"
+							],
+							"categories": [
+								"example categorie"
+							],
+							"countries": [
+								"example countrie"
+							],
+							"collation_id": "example collation id",
+							"collation_count": 12,
+							"paid_for_by": "example paid for by",
+							"disclaimer": {
+								"phone": "example phone",
+								"email": "name@example.com",
+								"website": "example website",
+								"address": "example address",
+								"confirmed_by": "example confirmed by",
+								"submitted_on": "example submitted on"
+							},
+							"spend": "example spend",
+							"currency": "example currency",
+							"impressions": "example impressions",
+							"reach": "example reach",
+							"gated_type": "example gated type",
+							"digitally_created": true,
+							"creatives": [
+								{
+									"kind": "image",
+									"image_url": "https://example.com/image_url",
+									"video_url": "https://example.com/video_url",
+									"preview_image_url": "https://example.com/preview_image_url",
+									"title": "example title",
+									"body": "example body",
+									"link_url": "https://example.com/link_url",
+									"link_description": "example link description",
+									"call_to_action": "example call to action",
+									"call_to_action_type": "example call to action type"
+								}
+							]
+						},
+						{
+							"ad_archive_id": "example ad archive id",
+							"url": "https://example.com/url",
+							"advertiser": {
+								"page_id": "example page id",
+								"name": "example name",
+								"username": "example username",
+								"url": "https://example.com/url",
+								"avatar_url": "https://example.com/avatar_url",
+								"category": "example category",
+								"likes": 12,
+								"is_deleted": true
+							},
+							"posted_as": {
+								"page_id": "example page id",
+								"name": "example name",
+								"username": "example username",
+								"url": "https://example.com/url",
+								"avatar_url": "https://example.com/avatar_url",
+								"category": "example category",
+								"likes": 12,
+								"is_deleted": true
+							},
+							"partner": {
+								"page_id": "example page id",
+								"name": "example name",
+								"username": "example username",
+								"url": "https://example.com/url",
+								"avatar_url": "https://example.com/avatar_url",
+								"category": "example category",
+								"likes": 12,
+								"is_deleted": true
+							},
+							"is_active": true,
+							"started_at": "example started at",
+							"ended_at": "example ended at",
+							"days_active": 12,
+							"display_format": "example display format",
+							"body": "example body",
+							"body_template": "example body template",
+							"title": "example title",
+							"link_url": "https://example.com/link_url",
+							"link_domain": "example link domain",
+							"link_caption": "example link caption",
+							"link_description": "example link description",
+							"link_description_template": "example link description template",
+							"call_to_action": "example call to action",
+							"call_to_action_type": "example call to action type",
+							"platforms": [
+								"example platform"
+							],
+							"categories": [
+								"example categorie"
+							],
+							"countries": [
+								"example countrie"
+							],
+							"collation_id": "example collation id",
+							"collation_count": 12,
+							"paid_for_by": "example paid for by",
+							"disclaimer": {
+								"phone": "example phone",
+								"email": "name@example.com",
+								"website": "example website",
+								"address": "example address",
+								"confirmed_by": "example confirmed by",
+								"submitted_on": "example submitted on"
+							},
+							"spend": "example spend",
+							"currency": "example currency",
+							"impressions": "example impressions",
+							"reach": "example reach",
+							"gated_type": "example gated type",
+							"digitally_created": true,
+							"creatives": [
+								{
+									"kind": "image",
+									"image_url": "https://example.com/image_url",
+									"video_url": "https://example.com/video_url",
+									"preview_image_url": "https://example.com/preview_image_url",
+									"title": "example title",
+									"body": "example body",
+									"link_url": "https://example.com/link_url",
+									"link_description": "example link description",
+									"call_to_action": "example call to action",
+									"call_to_action_type": "example call to action type"
+								}
+							]
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "advertiser",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "ads",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/tiktok/creator": {
+		"query": {
+			"handle": "example",
+			"include": "account,posts,followers,following,email,playlists"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "example id",
+					"username": "example username",
+					"sec_uid": "example sec uid",
+					"url": "https://example.com/url",
+					"name": "example name",
+					"bio": "example bio",
+					"bio_link": "https://example.com/bio_link",
+					"avatar_url": "https://example.com/avatar_url",
+					"is_verified": true,
+					"is_private": true,
+					"is_business": true,
+					"category": "example category",
+					"is_shop_seller": true,
+					"is_organization": true,
+					"language": "example language",
+					"created_at": "example created at",
+					"followers": 12,
+					"following": 12,
+					"friends": 12,
+					"likes": 12,
+					"videos": 12,
+					"has_playlists": true
+				},
+				"posts": {
+					"items": [
+						{
+							"id": "example id",
+							"url": "https://example.com/url",
+							"kind": "video",
+							"caption": "example caption",
+							"title": "example title",
+							"posted_at": "example posted at",
+							"language": "example language",
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								{
+									"username": "example username",
+									"user_id": "example user id"
+								}
+							],
+							"plays": 12,
+							"likes": 12,
+							"comments": 12,
+							"shares": 12,
+							"saves": 12,
+							"rounded_counts": [
+								"plays"
+							],
+							"duration": 12,
+							"width": 12,
+							"height": 12,
+							"quality": "example quality",
+							"cover_url": "https://example.com/cover_url",
+							"cover_alt_text": "example cover alt text",
+							"play_url": "https://example.com/play_url",
+							"photos": [
+								{
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12
+								}
+							],
+							"caption_languages": [
+								"example caption language"
+							],
+							"sound": {
+								"id": "example id",
+								"title": "example title",
+								"author": "example author",
+								"album": "example album",
+								"duration": 12,
+								"is_original": true,
+								"is_copyrighted": true,
+								"cover_url": "https://example.com/cover_url"
+							},
+							"place": {
+								"id": "example id",
+								"name": "example name",
+								"address": "example address",
+								"city": "example city",
+								"type": "example type"
+							},
+							"series_id": "example series id",
+							"labels": [
+								"example label"
+							],
+							"effects": [
+								"example effect"
+							],
+							"is_ad": true,
+							"is_shop_video": true,
+							"ai_label": 12,
+							"is_pinned": true,
+							"duet_allowed": true,
+							"stitch_allowed": true,
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"sec_uid": "example sec uid",
+								"name": "example name",
+								"bio": "example bio",
+								"avatar_url": "https://example.com/avatar_url",
+								"is_verified": true,
+								"is_private": true,
+								"followers": 12,
+								"following": 12,
+								"likes": 12,
+								"videos": 12,
+								"rounded_counts": [
+									"followers"
+								]
+							}
+						},
+						{
+							"id": "example id",
+							"url": "https://example.com/url",
+							"kind": "video",
+							"caption": "example caption",
+							"title": "example title",
+							"posted_at": "example posted at",
+							"language": "example language",
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								{
+									"username": "example username",
+									"user_id": "example user id"
+								}
+							],
+							"plays": 12,
+							"likes": 12,
+							"comments": 12,
+							"shares": 12,
+							"saves": 12,
+							"rounded_counts": [
+								"plays"
+							],
+							"duration": 12,
+							"width": 12,
+							"height": 12,
+							"quality": "example quality",
+							"cover_url": "https://example.com/cover_url",
+							"cover_alt_text": "example cover alt text",
+							"play_url": "https://example.com/play_url",
+							"photos": [
+								{
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12
+								}
+							],
+							"caption_languages": [
+								"example caption language"
+							],
+							"sound": {
+								"id": "example id",
+								"title": "example title",
+								"author": "example author",
+								"album": "example album",
+								"duration": 12,
+								"is_original": true,
+								"is_copyrighted": true,
+								"cover_url": "https://example.com/cover_url"
+							},
+							"place": {
+								"id": "example id",
+								"name": "example name",
+								"address": "example address",
+								"city": "example city",
+								"type": "example type"
+							},
+							"series_id": "example series id",
+							"labels": [
+								"example label"
+							],
+							"effects": [
+								"example effect"
+							],
+							"is_ad": true,
+							"is_shop_video": true,
+							"ai_label": 12,
+							"is_pinned": true,
+							"duet_allowed": true,
+							"stitch_allowed": true,
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"sec_uid": "example sec uid",
+								"name": "example name",
+								"bio": "example bio",
+								"avatar_url": "https://example.com/avatar_url",
+								"is_verified": true,
+								"is_private": true,
+								"followers": 12,
+								"following": 12,
+								"likes": 12,
+								"videos": 12,
+								"rounded_counts": [
+									"followers"
+								]
+							}
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"followers": {
+					"items": [
+						{
+							"id": "example id",
+							"username": "example username",
+							"sec_uid": "example sec uid",
+							"name": "example name",
+							"bio": "example bio",
+							"avatar_url": "https://example.com/avatar_url",
+							"is_verified": true,
+							"is_private": true,
+							"is_shop_seller": true,
+							"followers": 12,
+							"following": 12,
+							"likes": 12,
+							"videos": 12
+						},
+						{
+							"id": "example id",
+							"username": "example username",
+							"sec_uid": "example sec uid",
+							"name": "example name",
+							"bio": "example bio",
+							"avatar_url": "https://example.com/avatar_url",
+							"is_verified": true,
+							"is_private": true,
+							"is_shop_seller": true,
+							"followers": 12,
+							"following": 12,
+							"likes": 12,
+							"videos": 12
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"following": {
+					"items": [
+						{
+							"id": "example id",
+							"username": "example username",
+							"sec_uid": "example sec uid",
+							"name": "example name",
+							"bio": "example bio",
+							"avatar_url": "https://example.com/avatar_url",
+							"is_verified": true,
+							"is_private": true,
+							"is_shop_seller": true,
+							"followers": 12,
+							"following": 12,
+							"likes": 12,
+							"videos": 12
+						},
+						{
+							"id": "example id",
+							"username": "example username",
+							"sec_uid": "example sec uid",
+							"name": "example name",
+							"bio": "example bio",
+							"avatar_url": "https://example.com/avatar_url",
+							"is_verified": true,
+							"is_private": true,
+							"is_shop_seller": true,
+							"followers": 12,
+							"following": 12,
+							"likes": 12,
+							"videos": 12
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"email": {
+					"outcome": "found",
+					"reason": "account_not_found",
+					"best_email": "name@example.com",
+					"subject": {
+						"profile_id": 12,
+						"linked_profile_ids": [
+							12
+						],
+						"kind": "creator",
+						"private": true,
+						"display_name": "example display name",
+						"primary": {
+							"platform": "instagram",
+							"handle": "example handle"
+						}
+					},
+					"emails": [
+						{
+							"address": "example address",
+							"rank": 12,
+							"type": "business",
+							"contactable": true,
+							"confidence": 12,
+							"owner": "subject",
+							"status": "active",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							],
+							"verification": {
+								"mx": "present",
+								"smtp": "deliverable",
+								"checked_at": "example checked at"
+							},
+							"shared_with": 12,
+							"first_seen_at": "example first seen at",
+							"last_seen_at": "example last seen at",
+							"person": 12,
+							"grade": "valid",
+							"found": "published",
+							"smtp": "deliverable",
+							"basis": "printed",
+							"kind": "work"
+						}
+					],
+					"handles": {
+						"example": [
+							{
+								"handle": "example handle",
+								"url": "https://example.com/url",
+								"link": "input",
+								"confidence": 12,
+								"tracked": true,
+								"evidence": [
+									{
+										"url": "https://example.com/url",
+										"where": "ig_bio",
+										"quote": "example quote",
+										"kind": "input",
+										"hops": 12,
+										"seen_at": "example seen at"
+									}
+								]
+							}
+						]
+					},
+					"websites": [
+						{
+							"url": "https://example.com/url",
+							"kind": "own_site",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"link_pages": [
+						{
+							"url": "https://example.com/url",
+							"host": "example host",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"phones": [
+						{
+							"number": "example number",
+							"e164": "example e164",
+							"type": "business",
+							"contactable": true,
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"run": {
+						"level": "fast",
+						"freshness": "stored",
+						"budget_ms": 12,
+						"elapsed_ms": 12,
+						"partial": true,
+						"partial_reason": "pages_cut_by_budget",
+						"pages_cut": 12,
+						"stored": {
+							"hit": true,
+							"read_ms": 12,
+							"last_run_at": "example last run at",
+							"last_run_level": "fast"
+						},
+						"pages_read": 12,
+						"pages": [
+							{
+								"url": "https://example.com/url",
+								"why": "own_profile",
+								"outcome": "ok",
+								"status": 12,
+								"ms": 12
+							}
+						],
+						"ai_calls": [
+							{
+								"model": "example model",
+								"purpose": "adjudicate_ownership",
+								"fresh_input_tokens": 12,
+								"cache_read_tokens": 12,
+								"cache_write_tokens": 12,
+								"output_tokens": 12,
+								"cost_usd": 12
+							}
+						],
+						"search_calls": [
+							{
+								"engine": "google",
+								"query": "example query",
+								"cost_usd": 12
+							}
+						],
+						"cost_usd": 12,
+						"skipped": [
+							{
+								"step": "example step",
+								"reason": "budget",
+								"place": "profile",
+								"count": 12
+							}
+						],
+						"engine_version": "example engine version"
+					},
+					"domain": "example domain",
+					"company": {
+						"name": "example name",
+						"domain": "example domain",
+						"country": "example country",
+						"profile_id": 12,
+						"confidence": 12
+					},
+					"others": [
+						{
+							"name": "example name",
+							"domain": "example domain",
+							"country": "example country",
+							"profile_id": 12,
+							"confidence": 12
+						}
+					],
+					"mail": {
+						"dns": "mx_present",
+						"provider": "example provider",
+						"mx": [
+							"example mx"
+						],
+						"catch_all": true
+					},
+					"pattern": {
+						"pattern": "example pattern",
+						"support": 12,
+						"total": 12,
+						"examples": [
+							"example example"
+						]
+					},
+					"contact_form": "example contact form",
+					"people": [
+						{
+							"asked": 12,
+							"full_name": "example full name",
+							"title": "example title",
+							"matched_by": "name",
+							"page": "example page"
+						}
+					],
+					"candidates": [
+						{
+							"address": "example address",
+							"rank": 12,
+							"person": 12,
+							"pattern": "example pattern",
+							"grade": "valid",
+							"confidence": 12,
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							],
+							"smtp": "deliverable",
+							"basis": "checked",
+							"pattern_source": "site",
+							"kind": "work"
+						}
+					]
+				},
+				"playlists": [
+					{
+						"id": "example id",
+						"name": "example name",
+						"videos": 12,
+						"cover_url": "https://example.com/cover_url",
+						"creator_username": "example creator username"
+					}
+				]
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "posts",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "followers",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "following",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "email",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "playlists",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/tiktok/post": {
+		"query": {
+			"url": "example",
+			"include": "post,comments,transcript,related"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "example id",
+					"url": "https://example.com/url",
+					"kind": "video",
+					"caption": "example caption",
+					"title": "example title",
+					"posted_at": "example posted at",
+					"language": "example language",
+					"hashtags": [
+						"example hashtag"
+					],
+					"mentions": [
+						{
+							"username": "example username",
+							"user_id": "example user id"
+						}
+					],
+					"plays": 12,
+					"likes": 12,
+					"comments": 12,
+					"shares": 12,
+					"saves": 12,
+					"rounded_counts": [
+						"plays"
+					],
+					"duration": 12,
+					"width": 12,
+					"height": 12,
+					"quality": "example quality",
+					"cover_url": "https://example.com/cover_url",
+					"cover_alt_text": "example cover alt text",
+					"play_url": "https://example.com/play_url",
+					"photos": [
+						{
+							"url": "https://example.com/url",
+							"width": 12,
+							"height": 12
+						}
+					],
+					"caption_languages": [
+						"example caption language"
+					],
+					"sound": {
+						"id": "example id",
+						"title": "example title",
+						"author": "example author",
+						"album": "example album",
+						"duration": 12,
+						"is_original": true,
+						"is_copyrighted": true,
+						"cover_url": "https://example.com/cover_url"
+					},
+					"place": {
+						"id": "example id",
+						"name": "example name",
+						"address": "example address",
+						"city": "example city",
+						"type": "example type"
+					},
+					"series_id": "example series id",
+					"labels": [
+						"example label"
+					],
+					"effects": [
+						"example effect"
+					],
+					"is_ad": true,
+					"is_shop_video": true,
+					"ai_label": 12,
+					"is_pinned": true,
+					"duet_allowed": true,
+					"stitch_allowed": true,
+					"author": {
+						"id": "example id",
+						"username": "example username",
+						"sec_uid": "example sec uid",
+						"name": "example name",
+						"bio": "example bio",
+						"avatar_url": "https://example.com/avatar_url",
+						"is_verified": true,
+						"is_private": true,
+						"followers": 12,
+						"following": 12,
+						"likes": 12,
+						"videos": 12,
+						"rounded_counts": [
+							"followers"
+						]
+					}
+				},
+				"comments": {
+					"items": [
+						{
+							"id": "example id",
+							"video_id": "example video id",
+							"text": "example text",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"replies": 12,
+							"liked_by_creator": true,
+							"pinned_by_creator": true,
+							"language": "example language",
+							"image_url": "https://example.com/image_url",
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"sec_uid": "example sec uid",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url",
+								"is_verified": true
+							}
+						},
+						{
+							"id": "example id",
+							"video_id": "example video id",
+							"text": "example text",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"replies": 12,
+							"liked_by_creator": true,
+							"pinned_by_creator": true,
+							"language": "example language",
+							"image_url": "https://example.com/image_url",
+							"author": {
+								"id": "example id",
+								"username": "example username",
+								"sec_uid": "example sec uid",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url",
+								"is_verified": true
+							}
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"transcript": {
+					"video_id": "example video id",
+					"language": "example language",
+					"caption_url": "https://example.com/caption_url",
+					"text": "example text"
+				},
+				"related": [
+					{
+						"id": "example id",
+						"url": "https://example.com/url",
+						"kind": "video",
+						"caption": "example caption",
+						"title": "example title",
+						"posted_at": "example posted at",
+						"language": "example language",
+						"hashtags": [
+							"example hashtag"
+						],
+						"mentions": [
+							{
+								"username": "example username",
+								"user_id": "example user id"
+							}
+						],
+						"plays": 12,
+						"likes": 12,
+						"comments": 12,
+						"shares": 12,
+						"saves": 12,
+						"rounded_counts": [
+							"plays"
+						],
+						"duration": 12,
+						"width": 12,
+						"height": 12,
+						"quality": "example quality",
+						"cover_url": "https://example.com/cover_url",
+						"cover_alt_text": "example cover alt text",
+						"play_url": "https://example.com/play_url",
+						"photos": [
+							{
+								"url": "https://example.com/url",
+								"width": 12,
+								"height": 12
+							}
+						],
+						"caption_languages": [
+							"example caption language"
+						],
+						"sound": {
+							"id": "example id",
+							"title": "example title",
+							"author": "example author",
+							"album": "example album",
+							"duration": 12,
+							"is_original": true,
+							"is_copyrighted": true,
+							"cover_url": "https://example.com/cover_url"
+						},
+						"place": {
+							"id": "example id",
+							"name": "example name",
+							"address": "example address",
+							"city": "example city",
+							"type": "example type"
+						},
+						"series_id": "example series id",
+						"labels": [
+							"example label"
+						],
+						"effects": [
+							"example effect"
+						],
+						"is_ad": true,
+						"is_shop_video": true,
+						"ai_label": 12,
+						"is_pinned": true,
+						"duet_allowed": true,
+						"stitch_allowed": true,
+						"author": {
+							"id": "example id",
+							"username": "example username",
+							"sec_uid": "example sec uid",
+							"name": "example name",
+							"bio": "example bio",
+							"avatar_url": "https://example.com/avatar_url",
+							"is_verified": true,
+							"is_private": true,
+							"followers": 12,
+							"following": 12,
+							"likes": 12,
+							"videos": 12,
+							"rounded_counts": [
+								"followers"
+							]
+						}
+					}
+				]
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "post",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "comments",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "transcript",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "related",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/xiaohongshu/creator": {
+		"query": {
+			"user_id": "example",
+			"include": "account"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"user_id": "example user id",
+					"red_id": "example red id",
+					"url": "https://example.com/url",
+					"nickname": "example nickname",
+					"bio": "example bio",
+					"avatar_url": "https://example.com/avatar_url",
+					"gender": "male",
+					"ip_location": "example ip location",
+					"location": "example location",
+					"professions": [
+						"example profession"
+					],
+					"info_tags": [
+						"example info tag"
+					],
+					"is_verified": true,
+					"official_verify_type": 12,
+					"followers": 12,
+					"following": 12,
+					"rounded_counts": [
+						"followers"
+					],
+					"floor_counts": [
+						"followers"
+					],
+					"likes_received": 12,
+					"collects_received": 12,
+					"notes_posted": 12,
+					"collections_public": true,
+					"recent_notes": [
+						{
+							"type": "normal",
+							"display_title": "example display title",
+							"display_title_en": "example display title en",
+							"likes": 12,
+							"likes_rounded": true,
+							"cover": {
+								"url": "https://example.com/url",
+								"width": 12,
+								"height": 12
+							},
+							"posted_at": "example posted at",
+							"is_pinned": true
+						}
+					],
+					"from_creator_page": true,
+					"first_seen_at": "example first seen at",
+					"last_seen_at": "example last seen at"
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/xiaohongshu/note": {
+		"query": {
+			"note_id": "example",
+			"include": "note,comments"
+		},
+		"answer": {
+			"data": {
+				"note": {
+					"id": "example id",
+					"url": "https://example.com/url",
+					"type": "normal",
+					"title": "example title",
+					"text": "example text",
+					"posted_at": "example posted at",
+					"updated_at": "example updated at",
+					"ip_location": "example ip location",
+					"likes": 12,
+					"collects": 12,
+					"comments": 12,
+					"shares": 12,
+					"rounded_counts": [
+						"likes"
+					],
+					"topics": [
+						{
+							"id": "example id",
+							"name": "example name"
+						}
+					],
+					"mentions": [
+						{
+							"user_id": "example user id",
+							"nickname": "example nickname"
+						}
+					],
+					"cover_url": "https://example.com/cover_url",
+					"images": [
+						{
+							"url": "https://example.com/url",
+							"width": 12,
+							"height": 12,
+							"live_photo_url": "https://example.com/live_photo_url"
+						}
+					],
+					"video": {
+						"url": "https://example.com/url",
+						"width": 12,
+						"height": 12,
+						"duration_s": 12
+					},
+					"translation": {
+						"language": "example language",
+						"title_en": "example title en",
+						"text_en": "example text en"
+					},
+					"author": {
+						"user_id": "example user id",
+						"nickname": "example nickname",
+						"avatar_url": "https://example.com/avatar_url"
+					},
+					"is_partial": true,
+					"first_seen_at": "example first seen at",
+					"last_seen_at": "example last seen at"
+				},
+				"comments": {
+					"items": [
+						{
+							"id": "example id",
+							"text": "example text",
+							"text_en": "example text en",
+							"language": "example language",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"likes_rounded": true,
+							"replies": 12,
+							"replies_rounded": true,
+							"images": [
+								{
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12
+								}
+							],
+							"author": {
+								"user_id": "example user id",
+								"nickname": "example nickname",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"mentions": [
+								{
+									"user_id": "example user id",
+									"nickname": "example nickname"
+								}
+							],
+							"by_note_author": true,
+							"is_pinned": true,
+							"first_replies": [
+								{
+									"id": "example id",
+									"text": "example text",
+									"text_en": "example text en",
+									"language": "example language",
+									"posted_at": "example posted at",
+									"likes": 12,
+									"likes_rounded": true,
+									"images": [
+										{
+											"url": "https://example.com/url",
+											"width": 12,
+											"height": 12
+										}
+									],
+									"author": {
+										"user_id": "example user id",
+										"nickname": "example nickname",
+										"avatar_url": "https://example.com/avatar_url"
+									},
+									"reply_to": {
+										"user_id": "example user id",
+										"nickname": "example nickname",
+										"avatar_url": "https://example.com/avatar_url"
+									},
+									"mentions": [
+										{
+											"user_id": "example user id",
+											"nickname": "example nickname"
+										}
+									],
+									"by_note_author": true
+								}
+							]
+						},
+						{
+							"id": "example id",
+							"text": "example text",
+							"text_en": "example text en",
+							"language": "example language",
+							"posted_at": "example posted at",
+							"likes": 12,
+							"likes_rounded": true,
+							"replies": 12,
+							"replies_rounded": true,
+							"images": [
+								{
+									"url": "https://example.com/url",
+									"width": 12,
+									"height": 12
+								}
+							],
+							"author": {
+								"user_id": "example user id",
+								"nickname": "example nickname",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"mentions": [
+								{
+									"user_id": "example user id",
+									"nickname": "example nickname"
+								}
+							],
+							"by_note_author": true,
+							"is_pinned": true,
+							"first_replies": [
+								{
+									"id": "example id",
+									"text": "example text",
+									"text_en": "example text en",
+									"language": "example language",
+									"posted_at": "example posted at",
+									"likes": 12,
+									"likes_rounded": true,
+									"images": [
+										{
+											"url": "https://example.com/url",
+											"width": 12,
+											"height": 12
+										}
+									],
+									"author": {
+										"user_id": "example user id",
+										"nickname": "example nickname",
+										"avatar_url": "https://example.com/avatar_url"
+									},
+									"reply_to": {
+										"user_id": "example user id",
+										"nickname": "example nickname",
+										"avatar_url": "https://example.com/avatar_url"
+									},
+									"mentions": [
+										{
+											"user_id": "example user id",
+											"nickname": "example nickname"
+										}
+									],
+									"by_note_author": true
+								}
+							]
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "note",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "comments",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/youtube/creator": {
+		"query": {
+			"handle": "example",
+			"include": "account,posts,shorts,lives,email,playlists"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"channel_id": "example channel id",
+					"handle": "example handle",
+					"name": "example name",
+					"url": "https://example.com/url",
+					"description": "example description",
+					"subscribers": 12,
+					"subscribers_rounded": true,
+					"videos": 12,
+					"views": 12,
+					"joined_on": "example joined on",
+					"country": "example country",
+					"is_verified": true,
+					"avatar_url": "https://example.com/avatar_url",
+					"banner_url": "https://example.com/banner_url",
+					"links": [
+						{
+							"title": "example title",
+							"url": "https://example.com/url"
+						}
+					],
+					"has_business_email": true
+				},
+				"posts": {
+					"items": [
+						{
+							"video_id": "example video id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"description": "example description",
+							"format": "video",
+							"published_at": "example published at",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"duration_seconds": 12,
+							"views": 12,
+							"views_rounded": true,
+							"likes": 12,
+							"comments": 12,
+							"comments_rounded": true,
+							"comments_disabled": true,
+							"paid_promotion": true,
+							"category": "example category",
+							"tags": [
+								"example tag"
+							],
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"collaborators": [
+								{
+									"channel_id": "example channel id",
+									"handle": "example handle",
+									"name": "example name",
+									"avatar_url": "https://example.com/avatar_url"
+								}
+							],
+							"captions": [
+								{
+									"language": "example language",
+									"name": "example name",
+									"is_auto_generated": true
+								}
+							],
+							"live": {
+								"started_at": "example started at",
+								"ended_at": "example ended at",
+								"is_live_now": true,
+								"is_upcoming": true
+							}
+						},
+						{
+							"video_id": "example video id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"description": "example description",
+							"format": "video",
+							"published_at": "example published at",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"duration_seconds": 12,
+							"views": 12,
+							"views_rounded": true,
+							"likes": 12,
+							"comments": 12,
+							"comments_rounded": true,
+							"comments_disabled": true,
+							"paid_promotion": true,
+							"category": "example category",
+							"tags": [
+								"example tag"
+							],
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"collaborators": [
+								{
+									"channel_id": "example channel id",
+									"handle": "example handle",
+									"name": "example name",
+									"avatar_url": "https://example.com/avatar_url"
+								}
+							],
+							"captions": [
+								{
+									"language": "example language",
+									"name": "example name",
+									"is_auto_generated": true
+								}
+							],
+							"live": {
+								"started_at": "example started at",
+								"ended_at": "example ended at",
+								"is_live_now": true,
+								"is_upcoming": true
+							}
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"shorts": {
+					"items": [
+						{
+							"video_id": "example video id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"description": "example description",
+							"format": "video",
+							"published_at": "example published at",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"duration_seconds": 12,
+							"views": 12,
+							"views_rounded": true,
+							"likes": 12,
+							"comments": 12,
+							"comments_rounded": true,
+							"comments_disabled": true,
+							"paid_promotion": true,
+							"category": "example category",
+							"tags": [
+								"example tag"
+							],
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"collaborators": [
+								{
+									"channel_id": "example channel id",
+									"handle": "example handle",
+									"name": "example name",
+									"avatar_url": "https://example.com/avatar_url"
+								}
+							],
+							"captions": [
+								{
+									"language": "example language",
+									"name": "example name",
+									"is_auto_generated": true
+								}
+							],
+							"live": {
+								"started_at": "example started at",
+								"ended_at": "example ended at",
+								"is_live_now": true,
+								"is_upcoming": true
+							}
+						},
+						{
+							"video_id": "example video id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"description": "example description",
+							"format": "video",
+							"published_at": "example published at",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"duration_seconds": 12,
+							"views": 12,
+							"views_rounded": true,
+							"likes": 12,
+							"comments": 12,
+							"comments_rounded": true,
+							"comments_disabled": true,
+							"paid_promotion": true,
+							"category": "example category",
+							"tags": [
+								"example tag"
+							],
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"collaborators": [
+								{
+									"channel_id": "example channel id",
+									"handle": "example handle",
+									"name": "example name",
+									"avatar_url": "https://example.com/avatar_url"
+								}
+							],
+							"captions": [
+								{
+									"language": "example language",
+									"name": "example name",
+									"is_auto_generated": true
+								}
+							],
+							"live": {
+								"started_at": "example started at",
+								"ended_at": "example ended at",
+								"is_live_now": true,
+								"is_upcoming": true
+							}
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"lives": {
+					"items": [
+						{
+							"video_id": "example video id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"description": "example description",
+							"format": "video",
+							"published_at": "example published at",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"duration_seconds": 12,
+							"views": 12,
+							"views_rounded": true,
+							"likes": 12,
+							"comments": 12,
+							"comments_rounded": true,
+							"comments_disabled": true,
+							"paid_promotion": true,
+							"category": "example category",
+							"tags": [
+								"example tag"
+							],
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"collaborators": [
+								{
+									"channel_id": "example channel id",
+									"handle": "example handle",
+									"name": "example name",
+									"avatar_url": "https://example.com/avatar_url"
+								}
+							],
+							"captions": [
+								{
+									"language": "example language",
+									"name": "example name",
+									"is_auto_generated": true
+								}
+							],
+							"live": {
+								"started_at": "example started at",
+								"ended_at": "example ended at",
+								"is_live_now": true,
+								"is_upcoming": true
+							}
+						},
+						{
+							"video_id": "example video id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"description": "example description",
+							"format": "video",
+							"published_at": "example published at",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"duration_seconds": 12,
+							"views": 12,
+							"views_rounded": true,
+							"likes": 12,
+							"comments": 12,
+							"comments_rounded": true,
+							"comments_disabled": true,
+							"paid_promotion": true,
+							"category": "example category",
+							"tags": [
+								"example tag"
+							],
+							"hashtags": [
+								"example hashtag"
+							],
+							"mentions": [
+								"example mention"
+							],
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							},
+							"collaborators": [
+								{
+									"channel_id": "example channel id",
+									"handle": "example handle",
+									"name": "example name",
+									"avatar_url": "https://example.com/avatar_url"
+								}
+							],
+							"captions": [
+								{
+									"language": "example language",
+									"name": "example name",
+									"is_auto_generated": true
+								}
+							],
+							"live": {
+								"started_at": "example started at",
+								"ended_at": "example ended at",
+								"is_live_now": true,
+								"is_upcoming": true
+							}
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"email": {
+					"outcome": "found",
+					"reason": "account_not_found",
+					"best_email": "name@example.com",
+					"subject": {
+						"profile_id": 12,
+						"linked_profile_ids": [
+							12
+						],
+						"kind": "creator",
+						"private": true,
+						"display_name": "example display name",
+						"primary": {
+							"platform": "instagram",
+							"handle": "example handle"
+						}
+					},
+					"emails": [
+						{
+							"address": "example address",
+							"rank": 12,
+							"type": "business",
+							"contactable": true,
+							"confidence": 12,
+							"owner": "subject",
+							"status": "active",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							],
+							"verification": {
+								"mx": "present",
+								"smtp": "deliverable",
+								"checked_at": "example checked at"
+							},
+							"shared_with": 12,
+							"first_seen_at": "example first seen at",
+							"last_seen_at": "example last seen at",
+							"person": 12,
+							"grade": "valid",
+							"found": "published",
+							"smtp": "deliverable",
+							"basis": "printed",
+							"kind": "work"
+						}
+					],
+					"handles": {
+						"example": [
+							{
+								"handle": "example handle",
+								"url": "https://example.com/url",
+								"link": "input",
+								"confidence": 12,
+								"tracked": true,
+								"evidence": [
+									{
+										"url": "https://example.com/url",
+										"where": "ig_bio",
+										"quote": "example quote",
+										"kind": "input",
+										"hops": 12,
+										"seen_at": "example seen at"
+									}
+								]
+							}
+						]
+					},
+					"websites": [
+						{
+							"url": "https://example.com/url",
+							"kind": "own_site",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"link_pages": [
+						{
+							"url": "https://example.com/url",
+							"host": "example host",
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"phones": [
+						{
+							"number": "example number",
+							"e164": "example e164",
+							"type": "business",
+							"contactable": true,
+							"link": "input",
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							]
+						}
+					],
+					"run": {
+						"level": "fast",
+						"freshness": "stored",
+						"budget_ms": 12,
+						"elapsed_ms": 12,
+						"partial": true,
+						"partial_reason": "pages_cut_by_budget",
+						"pages_cut": 12,
+						"stored": {
+							"hit": true,
+							"read_ms": 12,
+							"last_run_at": "example last run at",
+							"last_run_level": "fast"
+						},
+						"pages_read": 12,
+						"pages": [
+							{
+								"url": "https://example.com/url",
+								"why": "own_profile",
+								"outcome": "ok",
+								"status": 12,
+								"ms": 12
+							}
+						],
+						"ai_calls": [
+							{
+								"model": "example model",
+								"purpose": "adjudicate_ownership",
+								"fresh_input_tokens": 12,
+								"cache_read_tokens": 12,
+								"cache_write_tokens": 12,
+								"output_tokens": 12,
+								"cost_usd": 12
+							}
+						],
+						"search_calls": [
+							{
+								"engine": "google",
+								"query": "example query",
+								"cost_usd": 12
+							}
+						],
+						"cost_usd": 12,
+						"skipped": [
+							{
+								"step": "example step",
+								"reason": "budget",
+								"place": "profile",
+								"count": 12
+							}
+						],
+						"engine_version": "example engine version"
+					},
+					"domain": "example domain",
+					"company": {
+						"name": "example name",
+						"domain": "example domain",
+						"country": "example country",
+						"profile_id": 12,
+						"confidence": 12
+					},
+					"others": [
+						{
+							"name": "example name",
+							"domain": "example domain",
+							"country": "example country",
+							"profile_id": 12,
+							"confidence": 12
+						}
+					],
+					"mail": {
+						"dns": "mx_present",
+						"provider": "example provider",
+						"mx": [
+							"example mx"
+						],
+						"catch_all": true
+					},
+					"pattern": {
+						"pattern": "example pattern",
+						"support": 12,
+						"total": 12,
+						"examples": [
+							"example example"
+						]
+					},
+					"contact_form": "example contact form",
+					"people": [
+						{
+							"asked": 12,
+							"full_name": "example full name",
+							"title": "example title",
+							"matched_by": "name",
+							"page": "example page"
+						}
+					],
+					"candidates": [
+						{
+							"address": "example address",
+							"rank": 12,
+							"person": 12,
+							"pattern": "example pattern",
+							"grade": "valid",
+							"confidence": 12,
+							"evidence": [
+								{
+									"url": "https://example.com/url",
+									"where": "ig_bio",
+									"quote": "example quote",
+									"kind": "input",
+									"hops": 12,
+									"seen_at": "example seen at"
+								}
+							],
+							"smtp": "deliverable",
+							"basis": "checked",
+							"pattern_source": "site",
+							"kind": "work"
+						}
+					]
+				},
+				"playlists": {
+					"items": [
+						{
+							"playlist_id": "example playlist id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"videos": 12,
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							}
+						},
+						{
+							"playlist_id": "example playlist id",
+							"url": "https://example.com/url",
+							"title": "example title",
+							"videos": 12,
+							"thumbnail_url": "https://example.com/thumbnail_url",
+							"channel": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"name": "example name",
+								"avatar_url": "https://example.com/avatar_url"
+							}
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "posts",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "shorts",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "lives",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "email",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "playlists",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	},
+	"/v2/youtube/post": {
+		"query": {
+			"url": "example",
+			"include": "post,comments,transcript,sponsors"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"video_id": "example video id",
+					"url": "https://example.com/url",
+					"title": "example title",
+					"description": "example description",
+					"format": "video",
+					"published_at": "example published at",
+					"published_text": "example published text",
+					"published_by": "example published by",
+					"duration_seconds": 12,
+					"views": 12,
+					"views_rounded": true,
+					"likes": 12,
+					"comments": 12,
+					"comments_rounded": true,
+					"comments_disabled": true,
+					"paid_promotion": true,
+					"category": "example category",
+					"tags": [
+						"example tag"
+					],
+					"hashtags": [
+						"example hashtag"
+					],
+					"mentions": [
+						"example mention"
+					],
+					"thumbnail_url": "https://example.com/thumbnail_url",
+					"channel": {
+						"channel_id": "example channel id",
+						"handle": "example handle",
+						"name": "example name",
+						"avatar_url": "https://example.com/avatar_url"
+					},
+					"collaborators": [
+						{
+							"channel_id": "example channel id",
+							"handle": "example handle",
+							"name": "example name",
+							"avatar_url": "https://example.com/avatar_url"
+						}
+					],
+					"captions": [
+						{
+							"language": "example language",
+							"name": "example name",
+							"is_auto_generated": true
+						}
+					],
+					"live": {
+						"started_at": "example started at",
+						"ended_at": "example ended at",
+						"is_live_now": true,
+						"is_upcoming": true
+					}
+				},
+				"comments": {
+					"items": [
+						{
+							"comment_id": "example comment id",
+							"text": "example text",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"likes": 12,
+							"likes_rounded": true,
+							"author": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"avatar_url": "https://example.com/avatar_url",
+								"is_verified": true,
+								"is_creator": true
+							},
+							"is_pinned": true,
+							"replies": 12,
+							"replies_token": ""
+						},
+						{
+							"comment_id": "example comment id",
+							"text": "example text",
+							"published_text": "example published text",
+							"published_by": "example published by",
+							"likes": 12,
+							"likes_rounded": true,
+							"author": {
+								"channel_id": "example channel id",
+								"handle": "example handle",
+								"avatar_url": "https://example.com/avatar_url",
+								"is_verified": true,
+								"is_creator": true
+							},
+							"is_pinned": true,
+							"replies": 12,
+							"replies_token": ""
+						}
+					],
+					"next_cursor": "cursor",
+					"has_more": true,
+					"resumes_at": "2026-01-02T03:04:05Z",
+					"total": 12
+				},
+				"transcript": {
+					"video_id": "example video id",
+					"language": "example language",
+					"language_name": "example language name",
+					"is_auto_generated": true,
+					"text": "example text",
+					"word_count": 12,
+					"segments": [
+						{
+							"start_ms": 12,
+							"duration_ms": 12,
+							"text": "example text"
+						}
+					],
+					"segments_complete": true,
+					"captions": [
+						{
+							"language": "example language",
+							"name": "example name",
+							"is_auto_generated": true
+						}
+					]
+				},
+				"sponsors": {
+					"video_id": "example video id",
+					"paid_promotion": true,
+					"sponsors": [
+						{
+							"name": "example name",
+							"confidence": 12,
+							"evidence": "example evidence",
+							"source": "transcript_or_description_phrase"
+						}
+					]
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "example balance",
+				"request_id": "example request id",
+				"cached": true,
+				"parts": [
+					{
+						"part": "post",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "comments",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "transcript",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					},
+					{
+						"part": "sponsors",
+						"cached": true,
+						"operation": "example operation",
+						"status": 12,
+						"cost": "$0.0005",
+						"request_id": "example request id",
+						"source": "example source",
+						"fetched_at": "2026-01-02T03:04:05Z",
+						"expired_links": 12,
+						"version": "example version",
+						"model": "example model",
+						"enriched_at": "2026-01-02T03:04:05Z",
+						"stored_at": "2026-01-02T03:04:05Z",
+						"live_error": {
+							"status": 12,
+							"code": "example code"
+						},
+						"items": 12,
+						"asked": 12,
+						"stopped": "count",
+						"job": {
+							"id": "example id",
+							"status": "example status",
+							"status_url": "https://example.com/status_url",
+							"results_url": "https://example.com/results_url"
+						}
+					}
+				]
+			}
+		}
+	}
+}
