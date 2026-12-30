@@ -3,7 +3,7 @@
 python scripts/generate.py                  fetch VIREV_OPENAPI_URL, trim it into openapi.json, regenerate
 python scripts/generate.py --from-snapshot  regenerate from the committed openapi.json
 
-git ignores _generated.py, so tests/conftest.py and every build or release run --from-snapshot first.
+tests/conftest.py and every release run --from-snapshot first.
 """
 
 from __future__ import annotations
@@ -18,14 +18,13 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Virev's main repo keeps one openapi.json and one answers.json for both SDKs in packages/virev-sdk-shared, and its
-# scripts/repo/sdk-release.mjs copies them to openapi.json and tests/fixtures/answers.json of the public repo.
+# Virev's main repo keeps one openapi.json for both SDKs in packages/virev-sdk-shared and invents answers.json there from
+# it. The public repo holds them as openapi.json and tests/fixtures/answers.json.
 SHARED = ROOT.parent / "virev-sdk-shared"
 SNAPSHOT = SHARED / "openapi.json" if SHARED.is_dir() else ROOT / "openapi.json"
 # An invented answer of every subject, which tests/test_answers.py replays.
 ANSWERS = SHARED / "answers.json" if SHARED.is_dir() else ROOT / "tests" / "fixtures" / "answers.json"
 OUTPUT = ROOT / "src" / "virev" / "_generated.py"
-DEFAULT_URL = "https://api.virev.ai/openapi.json"
 CATALOG = "src/lib/v2/catalog.ts"
 JOB_PATHS = ("/v1/jobs/{job_id}", "/v1/jobs/{job_id}/results", "/v1/jobs/{job_id}/cancel")
 METHODS = ("get", "post", "put", "patch", "delete")
@@ -40,13 +39,41 @@ CALLBACK_AUTHORIZATION_DOC = (
 NON_SCHEMA_KEYS = {"description", "example", "examples", "x-disabled"}
 
 
+def is_search(path: str, item: dict) -> bool:
+    """A web search, such as /v2/search/google, which answers rows and has no parts."""
+    return bool(re.fullmatch(r"/v2/search/[a-z_]+", path)) and "get" in item
+
+
+def search_view(path: str, op: dict) -> dict:
+    """A web search as its typed method offers it: the inputs without `mode`, and an answer whose `data` is the rows.
+    `mode=raw` answers another shape, which `client.request` reads. The JS generator does the same."""
+    ok = op["responses"]["200"]
+    schema = ok["content"]["application/json"]["schema"]
+    data = schema["properties"]["data"]
+    rows = next((s for s in data.get("anyOf", [data]) if "items" in s.get("properties", {})), None)
+    if rows is None:
+        raise SystemExit(f"{path}: no answer form with items")
+    typed = {**schema, "properties": {**schema["properties"], "data": rows}}
+    raw = (
+        "This method answers the rows. Read `mode=raw` with"
+        f' `client.request("GET", "{path}", {{"q": q, "mode": "raw"}})`.'
+    )
+    return {
+        **op,
+        "description": f"{op.get('description', '')}\n\n{raw}",
+        "parameters": [p for p in op["parameters"] if p["name"] != "mode"],
+        "responses": {"200": {**ok, "content": {"application/json": {"schema": typed}}}},
+    }
+
+
 def surface_paths(doc: dict) -> list[str]:
-    """The select platforms' /v2/<platform>/<endpoint> paths, which the v2 catalog defines, and the job paths; /v2/raw,
-    /v2/batch, /v2/track, /v2/datasets and /v2/search are not in the SDK yet."""
+    """The select platforms' /v2/<platform>/<endpoint> paths, which the v2 catalog defines, the web searches and the job
+    paths; /v2/raw, /v2/batch, /v2/track and /v2/datasets are not in the SDK yet."""
     wrapped = [
         p
         for p, item in doc["paths"].items()
-        if re.fullmatch(r"/v2/[a-z_]+/[a-z_]+", p) and item.get("get", {}).get("x-definition") == CATALOG
+        if (re.fullmatch(r"/v2/[a-z_]+/[a-z_]+", p) and item.get("get", {}).get("x-definition") == CATALOG)
+        or is_search(p, item)
     ]
     return wrapped + [p for p in JOB_PATHS if p in doc["paths"]]
 
@@ -100,7 +127,8 @@ def trim(doc: dict) -> dict:
             media.pop("examples", None)
     # The document's own section order with names sorted, as the JS generator writes it, so either one writes the same
     # snapshot.
-    out = {k: doc[k] for k in ("openapi", "info")}
+    # The guide text is for the API's site, and no method, type or docs page of the SDK prints it.
+    out = {"openapi": doc["openapi"], "info": {k: doc["info"][k] for k in ("title", "version")}}
     out["paths"] = paths
     out["components"] = {k: trimmed[k] for k in components if k in trimmed}
     out["tags"] = doc.get("tags", [])
@@ -247,7 +275,7 @@ class Models:
                 return ann, kind, cls
             return "Dict[str, Any]", PLAIN, None
         t = s.get("type")
-        # An enum of nulls alone, as /openapi.json wrote the AI columns, types as its plain type.
+        # An enum of nulls alone, which a column with no listed values can have, types as its plain type.
         if "enum" in s and t in ("string", "integer", None) and any(v is not None for v in s["enum"]):
             values = [v for v in s["enum"] if v is not None]
             literal = f"Literal[{', '.join(json.dumps(v) for v in values)}]"
@@ -445,6 +473,8 @@ class Render:
                 op = self.doc["paths"][path].get(method)
                 if not op:
                     continue
+                if is_search(path, self.doc["paths"][path]):
+                    op = search_view(path, op)
                 name = tail[-1] if tail else method
                 title = "Job" if namespace == "jobs" else pascal(op.get("tags", [namespace])[0].removesuffix(" API"))
                 self.titles[namespace] = title + "s" * (namespace == "jobs")
@@ -533,7 +563,7 @@ class Render:
         part_rows = []
         for part in parts:
             args = [json.dumps(part["key"])]
-            for flag in ("paged", "raw", "cached"):
+            for flag in ("paged", "raw", "cached", "opens"):
                 if part.get(flag):
                     args.append(f"{flag}=True")
             if part.get("settings"):
@@ -562,8 +592,10 @@ class Render:
         cached_keys = [p["key"] for p in parts if p.get("cached")]
 
         def part_arg(part: dict) -> str:
-            if part.get("paged"):
-                return f"{part['key']}: Union[bool, int, None] = None"
+            if part.get("paged") or part.get("opens"):
+                words = ", ".join(json.dumps(s) for s in part.get("settings", []))
+                literal = f"Literal[{words}], " if words else ""
+                return f"{part['key']}: Union[bool, int, {literal}None] = None"
             if part.get("settings"):
                 literal = ", ".join(json.dumps(s) for s in part["settings"])
                 return f"{part['key']}: Union[bool, Literal[{literal}], None] = None"
@@ -572,6 +604,9 @@ class Render:
         def option_arg(p: dict) -> str:
             n = py_name(p["name"])
             schema = p.get("schema", {})
+            if p.get("parts_only"):
+                lit = 'Literal["live", "auto", "cache_only"]'
+                return f"{n}: Optional[Mapping[Literal[{', '.join(json.dumps(k) for k in cached_keys)}], {lit}]] = None"
             if p["name"] == "cached":
                 enum = ", ".join(json.dumps(v) for v in schema.get("enum", ["live", "auto", "cache_only"]))
                 lit = f"Literal[{enum}]"
@@ -585,6 +620,15 @@ class Render:
             return f"{n}: Optional[{self.models.expr(schema, hint + pascal(p['name']))[0]}] = None"
 
         options = [p for n, p in params.items() if n not in ids and n != "include"]
+        # A contact find beside saved parts takes email@live in include, and the call has no cached of its own.
+        if cached_keys and "cached" not in params:
+            options.append(
+                {
+                    "name": "cached",
+                    "parts_only": True,
+                    "description": "The cache setting of one part, such as {'email': 'live'}.",
+                }
+            )
         secret = takes_callback_authorization(path, op)
 
         def signature(lists_only: bool) -> tuple[list[str], list[str], list[str]]:
@@ -593,7 +637,7 @@ class Render:
             opts = [
                 p
                 for p in options
-                if not (lists_only and p["name"] in ("cursor", "callback_url"))
+                if not (lists_only and (p["name"] in ("cursor", "callback_url") or p.get("parts_only")))
                 and not (
                     lists_only
                     and p["name"].endswith(("_since", "_until"))
@@ -635,6 +679,9 @@ class Render:
             how = (
                 "True reads its default count, a number reads that many."
                 if part.get("paged")
+                else "True reads it, a number also opens that many of its rows, each at its own price."
+                + (f" {' or '.join(json.dumps(s) for s in part['settings'])} lists more of them." if part.get("settings") else "")
+                if part.get("opens")
                 else (
                     "True reads it; " + " or ".join(f'"{s}"' for s in part["settings"]) + " sets how."
                     if part.get("settings")
@@ -675,8 +722,8 @@ class Render:
             lines += docstring(
                 f"Yield each item of one list part of `{name}`, such as `{name}_items(..., {first}=200)` or the API's"
                 f' string `"{first}:200"`, across as many calls as it needs, until the list ends. Stop the loop when'
-                " you have enough. A count past what one call answers runs as a crawl job, which raises; read it with"
-                " `jobs.results`.",
+                " you have enough. A count past what one call answers yields the items that fit, then raises and names"
+                " the crawl job that reads the rest; read it with `jobs.results`.",
                 "        ",
             )
             lines += [f"        return self._client._subject_items({spec}, {', '.join(maps)})", ""]
@@ -788,7 +835,9 @@ def main(argv: list[str]) -> int:
     if any(a != "--from-snapshot" for a in argv):
         raise SystemExit("usage: python scripts/generate.py [--from-snapshot]")
     if "--from-snapshot" not in argv:
-        url = os.environ.get("VIREV_OPENAPI_URL", DEFAULT_URL)
+        url = os.environ.get("VIREV_OPENAPI_URL")
+        if not url:
+            raise SystemExit("set VIREV_OPENAPI_URL to the document to read, or pass --from-snapshot")
         with urllib.request.urlopen(url) as response:
             doc = trim(json.load(response))
         # The JS generator writes the same JSON with JSON.stringify(doc, null, "\t") and formats it with Prettier, as

@@ -99,7 +99,8 @@ class Page(List[T]):
     """One list part of an answer: a list of its items, plus `has_more` and `next_cursor`.
 
     `next_page()` reads the next items with the same call, and `auto_paging_iter()` yields every item from this page on,
-    calling again until the list ends. Stop the loop when you have enough, because each call bills its items.
+    calling again until the list ends. Stop the loop when you have enough, because each call bills its items. When a
+    crawl job reads the rest of the list, reading on past this page's items raises and names the job.
 
     A list part read with `raw` is a Page of the network's own pages, each a dict as the network sent it.
     """
@@ -110,19 +111,30 @@ class Page(List[T]):
         item: Optional[Callable[[Mapping[str, Any]], T]],
         fetch: Optional[Callable[[str], Optional[Page[T]]]] = None,
         key: str = "items",
+        reached_since: bool = False,
+        job_id: Optional[str] = None,
     ) -> None:
         super().__init__(item(x) if item is not None and isinstance(x, Mapping) else x for x in raw.get(key) or [])
         self._raw = raw
         self._fetch = fetch
+        self._job_id = job_id
         self.next_cursor: Optional[str] = raw.get("next_cursor")
-        self.has_more: bool = bool(raw.get("has_more"))
+        # A list that reached the `since` date of the call answers has_more true with a cursor to the older items, so
+        # the page says False here and the loops end.
+        self.has_more: bool = bool(raw.get("has_more")) and not reached_since
         self.resumes_at: Optional[str] = raw.get("resumes_at")
         # The network's own count of the whole list as its first page states it, such as a TikTok video's comment total;
         # None where the network states none.
         self.total: Optional[int] = raw.get("total")
 
     def next_page(self) -> Optional[Page[T]]:
-        """The next items of this list, read with the same call and this page's `next_cursor`, or None at the end."""
+        """The next items of this list, read with the same call and this page's `next_cursor`, or None at the end or
+        at the `since` date of the call. Raises when a crawl job reads the rest."""
+        if self._job_id:
+            raise ValueError(
+                f"crawl job {self._job_id} reads the rest of this list, because its count is past what one call"
+                " answers; read it with jobs.results or ask for fewer"
+            )
         if not self.has_more or not self.next_cursor:
             return None
         if self._fetch is None:
@@ -153,8 +165,8 @@ class Page(List[T]):
 class Answer(Model):
     """The answer of one subject call: each part you asked for as an attribute, plus the call's meta.
 
-    A part that failed is None, named in `errors`, and not billed. A list past what one call answers is None too, and
-    `crawl_jobs` names the crawl job that reads it.
+    A part that failed is None, named in `errors`, and not billed. A list past what one call answers holds the
+    items that fit, None when none did, and `crawl_jobs` names the crawl job that reads the rest.
     """
 
     # part key -> the Model class of the part, and whether it is a list part read through a Page
@@ -167,16 +179,20 @@ class Answer(Model):
         data = raw.get("data") or {}
         meta = raw.get("meta") or {}
         read_raw = {p.get("part") for p in meta.get("parts") or [] if isinstance(p, Mapping) and p.get("raw")}
+        reached = {
+            p.get("part") for p in meta.get("parts") or [] if isinstance(p, Mapping) and p.get("stopped") == "since"
+        }
+        jobs = {j.get("part"): j.get("id") for j in raw.get("jobs") or [] if isinstance(j, Mapping)}
         for attr, (key, kind, cls, paged) in self._parts.items():
             value = data.get(key)
             read_on = (lambda cursor, part=key: fetch(part, cursor)) if fetch else None
             if key in read_raw and paged and isinstance(value, Mapping) and isinstance(value.get("pages"), list):
                 # A list read raw answers the network's own pages, which its Page holds as items.
-                self.__dict__[attr] = Page(value, None, read_on, key="pages")
+                self.__dict__[attr] = Page(value, None, read_on, "pages", key in reached, jobs.get(key))
             elif value is None or key in read_raw:
                 self.__dict__[attr] = value
             elif paged and isinstance(value, Mapping) and cls is not None:
-                self.__dict__[attr] = Page(value, cls, read_on)
+                self.__dict__[attr] = Page(value, cls, read_on, reached_since=key in reached, job_id=jobs.get(key))
             else:
                 self.__dict__[attr] = _convert(value, kind, cls)
 

@@ -23,6 +23,7 @@ class Part:
     raw: bool = False
     cached: bool = False
     settings: Tuple[str, ...] = ()
+    opens: bool = False
     since: Optional[str] = None
     until: Optional[str] = None
 
@@ -145,15 +146,16 @@ def include_entries(
 def _setting(part: Part, value: Any) -> str:
     if value is True:
         return ""
-    if part.paged:
+    if isinstance(value, str) and value in part.settings:
+        return f":{value}"
+    if part.paged or part.opens:
         if isinstance(value, int) and not isinstance(value, bool):
             if value < 1:
-                raise ValueError(f"{part.key} takes a count of 1 or more, or True for its default count")
+                plain = "none opened" if part.opens else "its default count"
+                raise ValueError(f"{part.key} takes a count of 1 or more, or True for {plain}")
             return f":{value}"
         raise TypeError(f"{part.key} takes True or a count such as {part.key}=50, not {value!r}")
     if part.settings:
-        if value in part.settings:
-            return f":{value}"
         words = " or ".join(repr(s) for s in part.settings)
         raise ValueError(f"{part.key} takes True or {words}, not {value!r}")
     raise TypeError(f"{part.key} takes True, not {value!r}")

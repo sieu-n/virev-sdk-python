@@ -1,5 +1,1628 @@
 # Changelog
 
-## 0.6.1
+## 0.7.0
 
-The client and its types are the same as in 0.6.0. The examples in the README, the docs and the field notes are new.
+What changed in the calls' inputs and typed answers since 0.6.1, by endpoint.
+
+### Client
+
+- `client.douyin`, `client.facebook`, `client.threads`, `client.tiktok_shop` and `client.x` are typed, each with a method per subject, such as `client.threads.post()`.
+- `client.search.google()`, `client.search.bing()` and `client.search.duckduckgo()` are typed methods for the web searches. Their answer types name `quotes_dropped`, which is true when Google found nothing for quoted words and searched again without the quotes. `mode=raw` still goes through `client.request`.
+- `client.request` sends an `Idempotency-Key` with every POST, one key for all retries of a call, so a retried batch or dataset buy is charged once. Earlier versions send no key, and the API answers their unconfirmed starts with a 409 `billing_unconfirmed`, which they do not retry. Pass `idempotency_key` to use your own key.
+- A row of a web search batch now answers one entry per result in `data.items`, as a single search does. Send `mode=raw` in the batch's `options` or in an input to keep the envelope it answered before, with its results under `data.tasks`. The price is the same, one search per row, and a batch or track you started before the change keeps its form.
+- `likes`, `comments` and `views` of an Instagram post now count Instagram alone on a live read, on `/v1` and `/v2`. On `/v2` the numbers of its copy on Facebook are in `facebook_likes`, `facebook_comments` and `facebook_views`. A saved post, an account's tagged posts and a few older posts read by link can still answer the sum. A track's numbers can step down once.
+- `auto_paging_iter()`, `next_page()` and `has_more` of a list end at the `since` date you sent. The API answers `has_more: true` there with a cursor to older items, so a loop read on past the date and was billed for it. `next_cursor` still holds that cursor.
+- A list whose count is past what one call answers holds the items that fit, and a crawl job reads the rest. `auto_paging_iter()` and the `_items` methods now yield those items and then raise an error that names the job, which `next_page()` raises too. Before, the `_items` methods failed without yielding them.
+
+### Endpoint list
+
+- `GET /v2/balance` is new.
+- `GET /v2/billing` is new.
+- `GET /v2/billing/history` is new.
+- `GET /v2/douyin/creator` is new.
+- `GET /v2/douyin/post` is new.
+- `GET /v2/facebook/page` is new.
+- `GET /v2/facebook/post` is new.
+- `GET /v2/instagram/creator` now costs $0.0035.
+- `GET /v2/instagram/post` now costs $0.001162.
+- `GET /v2/linkedin/company` now costs $0.00048.
+- `GET /v2/linkedin/person` now costs $0.00036.
+- `GET /v2/linkedin/post` now costs $0.00034.
+- `GET /v2/meta_ads/ad` now costs $0.00065.
+- `GET /v2/meta_ads/advertiser` now costs $0.00064.
+- `GET /v2/raw/crawl/google/news` now costs $0.00021.
+- `GET /v2/raw/crawl/google/play-app` now costs $0.0013.
+- `GET /v2/raw/crawl/threads/profile` now costs $0.00081.
+- `GET /v2/raw/douyin/aweme_post` now costs $0.2000/1000 posts.
+- `GET /v2/raw/douyin/aweme_related` now costs $0.00041.
+- `GET /v2/raw/douyin/challenge_aweme` is new.
+- `GET /v2/raw/douyin/challenge_detail` is new.
+- `GET /v2/raw/douyin/comment_list` now costs $0.0086/1000 comments.
+- `GET /v2/raw/douyin/comment_replies` is new.
+- `GET /v2/raw/douyin/danmaku_list` is new.
+- `GET /v2/raw/douyin/hot_search` is new.
+- `GET /v2/raw/douyin/live_room` is new.
+- `GET /v2/raw/douyin/mix_aweme` is new.
+- `GET /v2/raw/douyin/mix_detail` is new.
+- `GET /v2/raw/douyin/mix_list` is new.
+- `GET /v2/raw/douyin/music_aweme` is new.
+- `GET /v2/raw/douyin/music_detail` is new.
+- `GET /v2/raw/douyin/search_suggestions` is new.
+- `GET /v2/raw/facebook/album_photos` is new.
+- `GET /v2/raw/facebook/event_details` now costs $0.00083.
+- `GET /v2/raw/facebook/events_by_city` is new.
+- `GET /v2/raw/facebook/events_search` now costs $0.0550/1000 results.
+- `GET /v2/raw/facebook/group` is new.
+- `GET /v2/raw/facebook/group_events` is new.
+- `GET /v2/raw/facebook/group_feed` is new.
+- `GET /v2/raw/facebook/group_media` is new.
+- `GET /v2/raw/facebook/group_posts` now costs $0.0012.
+- `GET /v2/raw/facebook/marketplace_category` is new.
+- `GET /v2/raw/facebook/marketplace_item` is new.
+- `GET /v2/raw/facebook/marketplace_locations` is new.
+- `GET /v2/raw/facebook/marketplace_search` is new.
+- `GET /v2/raw/facebook/marketplace_search_suggestions` is new.
+- `GET /v2/raw/facebook/photo` is new.
+- `GET /v2/raw/facebook/post` now costs $0.00062.
+- `GET /v2/raw/facebook/post_comment_replies` now costs $0.1500/1000 results.
+- `GET /v2/raw/facebook/post_comments` now costs $0.1500/1000 results.
+- `GET /v2/raw/facebook/post_reactions` is new.
+- `GET /v2/raw/facebook/post_shares` is new.
+- `GET /v2/raw/facebook/post_transcript` now costs $0.0011.
+- `GET /v2/raw/facebook/profile` now costs $0.0010.
+- `GET /v2/raw/facebook/profile_about` is new.
+- `GET /v2/raw/facebook/profile_albums` is new.
+- `GET /v2/raw/facebook/profile_events` now costs $0.1100/1000 results.
+- `GET /v2/raw/facebook/profile_followers` is new.
+- `GET /v2/raw/facebook/profile_following` is new.
+- `GET /v2/raw/facebook/profile_photos` now costs $0.0890/1000 results.
+- `GET /v2/raw/facebook/profile_posts` is new.
+- `GET /v2/raw/facebook/profile_reels` now costs $0.1800/1000 results.
+- `GET /v2/raw/facebook/profile_tagged_photos` is new.
+- `GET /v2/raw/facebook/profile_videos` is new.
+- `GET /v2/raw/facebook/search_pages` is new.
+- `GET /v2/raw/facebook/search_people` is new.
+- `GET /v2/raw/facebook/search_places` is new.
+- `GET /v2/raw/facebook/search_posts` is new.
+- `GET /v2/raw/facebook/search_videos` is new.
+- `GET /v2/raw/google_ads/ad` is new.
+- `GET /v2/raw/google_ads/advertiser` is new.
+- `GET /v2/raw/google_ads/advertiser_ads` is new.
+- `GET /v2/raw/google_ads/political_ads` is new.
+- `GET /v2/raw/google_ads/political_stats` is new.
+- `GET /v2/raw/google_ads/removed_ad` is new.
+- `GET /v2/raw/google_ads/removed_ads` is new.
+- `GET /v2/raw/google_ads/search_advertisers` is new.
+- `GET /v2/raw/google_play/app_reviews` is new.
+- `GET /v2/raw/google_play/developer_apps` is new.
+- `GET /v2/raw/google_play/search_apps` is new.
+- `GET /v2/raw/google_play/search_suggestions` is new.
+- `GET /v2/raw/google_play/store_chart` is new.
+- `GET /v2/raw/instagram/audio_reels` is new.
+- `GET /v2/raw/instagram/embed` now costs $0.00034.
+- `GET /v2/raw/instagram/followers` now costs $0.4000/1000 results.
+- `GET /v2/raw/instagram/following` now costs $0.2000/1000 results.
+- `GET /v2/raw/instagram/hashtag_posts` is new.
+- `GET /v2/raw/instagram/highlights` is new.
+- `GET /v2/raw/instagram/location_info` now costs $0.0014.
+- `GET /v2/raw/instagram/location_nearby` now costs $0.00013.
+- `GET /v2/raw/instagram/location_posts` is new.
+- `GET /v2/raw/instagram/loggedout_profile` now costs $0.0001.
+- `GET /v2/raw/instagram/loggedout_timeline` now costs $0.0050/1000 posts.
+- `GET /v2/raw/instagram/one_story` is new.
+- `GET /v2/raw/instagram/popular_search` now costs $0.0001.
+- `GET /v2/raw/instagram/popular_search_media` now costs $0.0066/1000 posts.
+- `GET /v2/raw/instagram/post` now costs $0.0011.
+- `GET /v2/raw/instagram/post_comments` now costs $0.0031/1000 comments.
+- `GET /v2/raw/instagram/reels_feed` is new.
+- `GET /v2/raw/instagram/search_hashtags` is new.
+- `GET /v2/raw/instagram/search_locations` is new.
+- `GET /v2/raw/instagram/search_reels` is new.
+- `GET /v2/raw/instagram/search_users` is new.
+- `GET /v2/raw/instagram/trending_searches` is new.
+- `GET /v2/raw/instagram/user_feed` now costs $0.1700/1000 posts.
+- `GET /v2/raw/instagram/user_reels` is new.
+- `GET /v2/raw/instagram/user_reposts` is new.
+- `GET /v2/raw/instagram/usertags_feed` now costs $0.0960/1000 results.
+- `GET /v2/raw/instagram/web_profile_info` now costs $0.00027.
+- `GET /v2/raw/linkedin/ads_search` now costs $0.0150/1000 results.
+- `GET /v2/raw/linkedin/article` is new.
+- `GET /v2/raw/linkedin/company` now costs $0.00019.
+- `GET /v2/raw/linkedin/company_ads` now costs $0.0130/1000 results.
+- `GET /v2/raw/linkedin/company_by_domain` is new.
+- `GET /v2/raw/linkedin/company_full` now costs $0.00029.
+- `GET /v2/raw/linkedin/company_job_count` now costs $0.00036.
+- `GET /v2/raw/linkedin/company_jobs` now costs $0.0170/1000 results.
+- `GET /v2/raw/linkedin/company_people` now costs $0.1800/1000 results.
+- `GET /v2/raw/linkedin/company_posts` is new.
+- `GET /v2/raw/linkedin/post` now costs $0.00034.
+- `GET /v2/raw/linkedin/post_transcript` is new.
+- `GET /v2/raw/linkedin/profile` now costs $0.00036.
+- `GET /v2/raw/linkedin/profile_posts` is new.
+- `GET /v2/raw/linkedin/search_industry` is new.
+- `GET /v2/raw/linkedin/search_jobs` now costs $0.0160/1000 results.
+- `GET /v2/raw/linkedin/search_location` is new.
+- `GET /v2/raw/meta_ads/ad` now costs $0.00065.
+- `GET /v2/raw/meta_ads/ad_details` is new.
+- `GET /v2/raw/meta_ads/ad_products` is new.
+- `GET /v2/raw/meta_ads/ad_versions` is new.
+- `GET /v2/raw/meta_ads/ads_count` is new.
+- `GET /v2/raw/meta_ads/advertiser_about` is new.
+- `GET /v2/raw/meta_ads/advertiser_audience` is new.
+- `GET /v2/raw/meta_ads/company_ads` now costs $0.0270/1000 ads.
+- `GET /v2/raw/meta_ads/page_match` is new.
+- `GET /v2/raw/meta_ads/search_ads` now costs $0.0200/1000 ads.
+- `GET /v2/raw/meta_ads/search_companies` now costs $0.0001.
+- `GET /v2/raw/meta_ads/search_filters` is new.
+- `GET /v2/raw/threads/feed` is new.
+- `GET /v2/raw/threads/post` is new.
+- `GET /v2/raw/threads/post_comments` is new.
+- `GET /v2/raw/threads/post_parents` is new.
+- `GET /v2/raw/threads/post_thread` is new.
+- `GET /v2/raw/threads/post_views` is new.
+- `GET /v2/raw/threads/related_posts` is new.
+- `GET /v2/raw/threads/search_posts` is new.
+- `GET /v2/raw/threads/search_tags` is new.
+- `GET /v2/raw/threads/search_users` is new.
+- `GET /v2/raw/threads/tag_info` is new.
+- `GET /v2/raw/threads/trending` is new.
+- `GET /v2/raw/threads/user` is new.
+- `GET /v2/raw/threads/user_media` is new.
+- `GET /v2/raw/threads/user_posts` is new.
+- `GET /v2/raw/threads/user_replies` is new.
+- `GET /v2/raw/threads/user_reposts` is new.
+- `GET /v2/raw/tiktok/ad_library_advertisers` is new.
+- `GET /v2/raw/tiktok/ad_library_report` is new.
+- `GET /v2/raw/tiktok/ad_library_stats` is new.
+- `GET /v2/raw/tiktok/challenge_item_list` now costs $0.0300/1000 videos.
+- `GET /v2/raw/tiktok/collection_item_list` is new.
+- `GET /v2/raw/tiktok/comment` is new.
+- `GET /v2/raw/tiktok/comment_list` now costs $0.0067/1000 comments.
+- `GET /v2/raw/tiktok/comment_replies` is new.
+- `GET /v2/raw/tiktok/effect_item_list` is new.
+- `GET /v2/raw/tiktok/explore_item_list` is new.
+- `GET /v2/raw/tiktok/favorite_item_list` is new.
+- `GET /v2/raw/tiktok/followers` now costs $0.0023/1000 accounts.
+- `GET /v2/raw/tiktok/following` now costs $0.0027/1000 accounts.
+- `GET /v2/raw/tiktok/item_detail` now costs $0.00059.
+- `GET /v2/raw/tiktok/item_list` now costs $0.0200/1000 videos.
+- `GET /v2/raw/tiktok/item_transcript` now costs $0.00058.
+- `GET /v2/raw/tiktok/live_room` is new.
+- `GET /v2/raw/tiktok/mentions` is new.
+- `GET /v2/raw/tiktok/mix_detail` is new.
+- `GET /v2/raw/tiktok/mix_item_list` is new.
+- `GET /v2/raw/tiktok/music_detail` is new.
+- `GET /v2/raw/tiktok/music_item_list` now costs $0.0180/1000 videos.
+- `GET /v2/raw/tiktok/poi_detail` is new.
+- `GET /v2/raw/tiktok/poi_item_list` is new.
+- `GET /v2/raw/tiktok/related_item_list` now costs $0.00023.
+- `GET /v2/raw/tiktok/repost_item_list` is new.
+- `GET /v2/raw/tiktok/search_general_full` is new.
+- `GET /v2/raw/tiktok/search_item_full` now costs $0.0180/1000 videos.
+- `GET /v2/raw/tiktok/search_music` is new.
+- `GET /v2/raw/tiktok/search_places` is new.
+- `GET /v2/raw/tiktok/search_suggestions` is new.
+- `GET /v2/raw/tiktok/search_user_full` now costs $0.0064/1000 accounts.
+- `GET /v2/raw/tiktok/sticker_detail` is new.
+- `GET /v2/raw/tiktok/story_item_list` is new.
+- `GET /v2/raw/tiktok/top_ad` is new.
+- `GET /v2/raw/tiktok/top_ad_timeline` is new.
+- `GET /v2/raw/tiktok/top_ads` is new.
+- `GET /v2/raw/tiktok/trending_hashtags` is new.
+- `GET /v2/raw/tiktok/trending_videos` is new.
+- `GET /v2/raw/tiktok/user_collection_list` is new.
+- `GET /v2/raw/tiktok/user_detail` now costs $0.00036.
+- `GET /v2/raw/x/community` is new.
+- `GET /v2/raw/x/community_media_tweets` is new.
+- `GET /v2/raw/x/community_tweets` is new.
+- `GET /v2/raw/x/follows` is new.
+- `GET /v2/raw/x/list` is new.
+- `GET /v2/raw/x/list_followers` is new.
+- `GET /v2/raw/x/search_lists` is new.
+- `GET /v2/raw/x/search_users` is new.
+- `GET /v2/raw/x/similar_users` is new.
+- `GET /v2/raw/x/topic_tweets` is new.
+- `GET /v2/raw/x/trend_locations` is new.
+- `GET /v2/raw/x/trending_tweets` is new.
+- `GET /v2/raw/x/trends` is new.
+- `GET /v2/raw/x/tweet` is new.
+- `GET /v2/raw/x/tweet_author` is new.
+- `GET /v2/raw/x/tweet_edits` is new.
+- `GET /v2/raw/x/tweet_embed` is new.
+- `GET /v2/raw/x/tweet_replies` is new.
+- `GET /v2/raw/x/tweet_thread` is new.
+- `GET /v2/raw/x/tweet_transcript` is new.
+- `GET /v2/raw/x/tweet_translation` is new.
+- `GET /v2/raw/x/user` is new.
+- `GET /v2/raw/x/user_followed_lists` is new.
+- `GET /v2/raw/x/user_highlights` is new.
+- `GET /v2/raw/x/user_listed_in` is new.
+- `GET /v2/raw/x/user_lists` is new.
+- `GET /v2/raw/x/user_top_tweets` is new.
+- `GET /v2/raw/x/user_tweets` is new.
+- `GET /v2/raw/xiaohongshu/board_notes` is new.
+- `GET /v2/raw/xiaohongshu/comment_replies` now costs $0.0056/1000 replies.
+- `GET /v2/raw/xiaohongshu/explore` now costs $0.0220/1000 results.
+- `GET /v2/raw/xiaohongshu/hot_searches` is new.
+- `GET /v2/raw/xiaohongshu/live_room` is new.
+- `GET /v2/raw/xiaohongshu/live_rooms` is new.
+- `GET /v2/raw/xiaohongshu/note_comments` now costs $0.0084/1000 comments.
+- `GET /v2/raw/xiaohongshu/note_detail` now costs $0.0001.
+- `GET /v2/raw/xiaohongshu/note_transcript` is new.
+- `GET /v2/raw/xiaohongshu/product_detail` is new.
+- `GET /v2/raw/xiaohongshu/product_recommendations` is new.
+- `GET /v2/raw/xiaohongshu/search_notes` is new.
+- `GET /v2/raw/xiaohongshu/share_link` is new.
+- `GET /v2/raw/xiaohongshu/user_profile` now costs $0.00072.
+- `GET /v2/raw/youtube/channel` now costs $0.00033.
+- `GET /v2/raw/youtube/channel_community_posts` now costs $0.0220/1000 results.
+- `GET /v2/raw/youtube/channel_courses` is new.
+- `GET /v2/raw/youtube/channel_featured_channels` is new.
+- `GET /v2/raw/youtube/channel_lives` now costs $0.0170/1000 results, $0.00043/item with include_extras or paid_only.
+- `GET /v2/raw/youtube/channel_playlists` now costs $0.0160/1000 results.
+- `GET /v2/raw/youtube/channel_podcasts` is new.
+- `GET /v2/raw/youtube/channel_releases` is new.
+- `GET /v2/raw/youtube/channel_search` is new.
+- `GET /v2/raw/youtube/channel_shorts` now costs $0.0170/1000 results, $0.00014/item with include_extras or paid_only or since or until.
+- `GET /v2/raw/youtube/channel_store` is new.
+- `GET /v2/raw/youtube/channel_videos` now costs $0.0120/1000 results, $0.00043/item with include_extras or paid_only.
+- `GET /v2/raw/youtube/clip` is new.
+- `GET /v2/raw/youtube/community_post` now costs $0.00068.
+- `GET /v2/raw/youtube/community_post_comments` is new.
+- `GET /v2/raw/youtube/live_now` is new.
+- `GET /v2/raw/youtube/playlist` now costs $0.0033/1000 results, $0.00014/item with include_extras or paid_only.
+- `GET /v2/raw/youtube/playlist_detail` is new.
+- `GET /v2/raw/youtube/profile_full` now costs $0.0002/item.
+- `GET /v2/raw/youtube/search` now costs $0.0055/1000 results, $0.00043/item with include_extras or paid_only.
+- `GET /v2/raw/youtube/search_hashtag` now costs $0.0130/1000 results, $0.00014/item with include_extras or paid_only.
+- `GET /v2/raw/youtube/sound_shorts` is new.
+- `GET /v2/raw/youtube/trending` is new.
+- `GET /v2/raw/youtube/video` now costs $0.00071.
+- `GET /v2/raw/youtube/video_comment_replies` now costs $0.0680/1000 results.
+- `GET /v2/raw/youtube/video_comments` now costs $0.0500/1000 results.
+- `GET /v2/raw/youtube/video_files` is new.
+- `GET /v2/raw/youtube/video_live_chat` is new.
+- `GET /v2/raw/youtube/video_related` is new.
+- `GET /v2/raw/youtube/video_subtitles` is new.
+- `GET /v2/raw/youtube/video_thumbnails` now costs $0.00048.
+- `GET /v2/raw/youtube/video_transcript` now costs $0.00072.
+- `GET /v2/search/bing` now costs $0.0014.
+- `GET /v2/search/google` now costs $0.002.
+- `GET /v2/stored/douyin/post/comments` now costs $0.0001.
+- `GET /v2/stored/douyin/profile/posts` now costs $0.0001.
+- `GET /v2/stored/douyin/profile` now costs $0.0001.
+- `GET /v2/stored/facebook/post/comments` now costs $0.0001.
+- `GET /v2/stored/facebook/post` now costs $0.0001.
+- `GET /v2/stored/facebook/profile/posts` now costs $0.0001.
+- `GET /v2/stored/facebook/profile` now costs $0.0001.
+- `GET /v2/stored/instagram/post/comments` now costs $0.0001.
+- `GET /v2/stored/instagram/post/media` now costs $0.0001.
+- `GET /v2/stored/instagram/post` now costs $0.0001.
+- `GET /v2/stored/instagram/profile/media` now costs $0.0001 per 12 posts.
+- `GET /v2/stored/instagram/profile` now costs $0.0001.
+- `GET /v2/stored/linkedin/ad` now costs $0.0001.
+- `GET /v2/stored/linkedin/company/ads` now costs $0.0001.
+- `GET /v2/stored/linkedin/company/jobs` now costs $0.0001.
+- `GET /v2/stored/linkedin/company/posts` now costs $0.0001.
+- `GET /v2/stored/linkedin/company` now costs $0.0001.
+- `GET /v2/stored/linkedin/job` now costs $0.0001.
+- `GET /v2/stored/linkedin/member/posts` now costs $0.0001.
+- `GET /v2/stored/linkedin/member` now costs $0.0001.
+- `GET /v2/stored/linkedin/post/comments` now costs $0.0001.
+- `GET /v2/stored/linkedin/post` now costs $0.0001.
+- `GET /v2/stored/meta_ads/advertiser/ads` now costs $0.0001.
+- `GET /v2/stored/meta_ads/advertiser` now costs $0.0001.
+- `GET /v2/stored/meta_ads/advertisers` now costs $0.0001.
+- `GET /v2/stored/meta_ads/insights` now costs $0.0001.
+- `GET /v2/stored/tiktok/mentioned-in` now costs $0.0001.
+- `GET /v2/stored/tiktok/post/comments` now costs $0.0001.
+- `GET /v2/stored/tiktok/post` now costs $0.0001.
+- `GET /v2/stored/tiktok/profile` now costs $0.0001.
+- `GET /v2/stored/tiktok/stats` now costs $0.0001.
+- `GET /v2/stored/tiktok/videos` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/category/products` is new.
+- `GET /v2/stored/tiktok_shop/creator/recent-products` is new.
+- `GET /v2/stored/tiktok_shop/creator/videos` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/creator` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/product/creators` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/product/price-history` is new.
+- `GET /v2/stored/tiktok_shop/product/reviews` is new.
+- `GET /v2/stored/tiktok_shop/product/similar` is new.
+- `GET /v2/stored/tiktok_shop/product/videos` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/product` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/products/live` is new.
+- `GET /v2/stored/tiktok_shop/products` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/shop/creators` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/shop/products/live` is new.
+- `GET /v2/stored/tiktok_shop/shop/products` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/shop/videos` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/shop` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/shops` now costs $0.0001.
+- `GET /v2/stored/tiktok_shop/video/products` is new.
+- `GET /v2/stored/xiaohongshu/note` now costs $0.0001.
+- `GET /v2/stored/xiaohongshu/profile/notes` now costs $0.0001.
+- `GET /v2/stored/xiaohongshu/profile` now costs $0.0001.
+- `GET /v2/stored/youtube/post/comments` now costs $0.0001.
+- `GET /v2/stored/youtube/post` now costs $0.0001.
+- `GET /v2/stored/youtube/profile` now costs $0.0001.
+- `GET /v2/stored/youtube/stats` now costs $0.0001.
+- `GET /v2/stored/youtube/videos` now costs $0.0001.
+- `GET /v2/threads/creator` is new.
+- `GET /v2/threads/post` is new.
+- `GET /v2/tiktok/creator` now costs $0.00076.
+- `GET /v2/tiktok/post` now costs $0.000724.
+- `GET /v2/tiktok_shop/creator` is new.
+- `GET /v2/tiktok_shop/product` is new.
+- `GET /v2/tiktok_shop/shop` is new.
+- `GET /v2/usage` is new.
+- `GET /v2/usage/calls` is new.
+- `GET /v2/usage/files` is new.
+- `GET /v2/x/creator` is new.
+- `GET /v2/x/post` is new.
+- `GET /v2/xiaohongshu/creator` now costs $0.00072.
+- `GET /v2/xiaohongshu/note` now costs $0.000268.
+- `GET /v2/youtube/creator` now costs $0.00057.
+- `GET /v2/youtube/post` now costs $0.00171.
+- `POST /v2/creators/posts/search` is new.
+- `POST /v2/files/delete` is new.
+- `POST /v2/raw/crawl/web-scraping-api` now costs $0.0001.
+- `POST /v2/search/google/links` now costs $0.0250/1000 links.
+- `POST /v2/stored/meta_ads/advertisers/lookup` now costs $0.0001/item.
+- `POST /v2/stored/meta_ads/search` now costs $0.0001.
+
+### Every /v2 call
+
+- `meta.fields_not_read` is new.
+- `meta.parts.opened` is new.
+- `meta.parts.unopened` is new.
+- `meta.parts.country` is new.
+- `meta.parts.stopped` can now be `tagged_tab_empty`.
+
+### /v2/douyin/creator
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `files` input is new.
+- The `handle` input is new.
+- The `include` input is new.
+- The `posts_since` input is new.
+- The `posts_until` input is new.
+- The `sec_uid` input is new.
+- The `url` input is new.
+- The `user_id` input is new.
+- The `callback_authorization` input is new.
+- `account` is new.
+- `posts` is new.
+
+### /v2/douyin/post
+
+- The `aweme_id` input is new.
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `files` input is new.
+- The `include` input is new.
+- The `url` input is new.
+- The `callback_authorization` input is new.
+- `post` is new.
+- `comments` is new.
+- `related` is new.
+
+### /v2/facebook/page
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `events_since` input is new.
+- The `events_until` input is new.
+- The `files` input is new.
+- The `handle` input is new.
+- The `include` input is new.
+- The `page_id` input is new.
+- The `posts_since` input is new.
+- The `posts_until` input is new.
+- The `reels_since` input is new.
+- The `reels_until` input is new.
+- The `url` input is new.
+- The `videos_since` input is new.
+- The `videos_until` input is new.
+- The `callback_authorization` input is new.
+- `email` also takes `fast`.
+- `email` also takes `thorough`.
+- `page` is new.
+- `posts` is new.
+- `reels` is new.
+- `photos` is new.
+- `events` is new.
+- `videos` is new.
+- `albums` is new.
+- `tagged_photos` is new.
+- `about` is new.
+- `followers` is new.
+- `following` is new.
+- `email` is new.
+
+### /v2/facebook/post
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `comments_replies` input is new.
+- The `comments_since` input is new.
+- The `comments_sort` input is new.
+- The `comments_until` input is new.
+- The `cursor` input is new.
+- The `files` input is new.
+- The `include` input is new.
+- The `post_id` input is new.
+- The `reactions_reaction` input is new.
+- The `url` input is new.
+- The `callback_authorization` input is new.
+- `post` is new.
+- `comments` is new.
+- `transcript` is new.
+- `author` is new.
+- `reactions` is new.
+- `shares` is new.
+
+### /v2/instagram/creator
+
+- The `account_ig_id` input is new.
+- The `followers_query` input is new.
+- The `following_query` input is new.
+- The `posts_exclude_pinned` input is new.
+- The `posts_max_likes` input is new.
+- The `posts_min_likes` input is new.
+- The `posts_stop_at_id` input is new.
+- `account.rounded_counts` is new.
+- `account.has_meta_verified` is new.
+- `account.is_business` is new.
+- `account.latest_story_at` is new.
+- `account.facebook_profile` is new.
+- `account.minimum_age` is new.
+- `account.is_memorialized` is new.
+- `account.has_highlights` is new.
+- `posts.title` is new.
+- `posts.link` is new.
+- `posts.series` is new.
+- `posts.combined_views` is new.
+- `posts.facebook_views` is new.
+- `posts.remixes` is new.
+- `posts.ai_label_method` is new.
+- `posts.camera_glasses` is new.
+- `posts.camera_glasses_model` is new.
+- `posts.owner.rounded_counts` is new.
+- `posts.product_tags` is new.
+- `posts.location.address` is new.
+- `posts.location.city` is new.
+- `posts.audio.artist_username` is new.
+- `posts.audio.is_trending` is new.
+- `posts.audio.is_explicit` is new.
+- `posts.audio.cover_url` is new.
+- `posts.audio.is_muted` is new.
+- `posts.audio.muted_reason` is new.
+- `posts.audio.duration` is new.
+- `posts.audio.spotify_url` is new.
+- `posts.audio.source_post_id` is new.
+- `posts.spoken_language` is new.
+- `posts.subtitles_url` is new.
+- `posts.original_width` is new.
+- `posts.original_height` is new.
+- `posts.media.has_audio` is new.
+- `posts.media.alt_text` is new.
+- `posts.media.caption` is new.
+- `posts.slide_count` is new.
+- `posts.linked_reels` is new.
+- `posts.clip_of` is new.
+- `posts.preview_comments.attachment` is new.
+- `posts.preview_comments.url` is new.
+- `posts.preview_comments.is_by_owner` is new.
+- `email.subject.username` is new.
+- `email.emails.domain` is new.
+- `email.emails.belongs_by` is new.
+- `email.run.queued_ms` is new.
+- `ai.columns.sub_keyword_names` is new.
+- `ai.columns_version` is new.
+- `ai.columns_error` is new.
+- `tagged.title` is new.
+- `tagged.link` is new.
+- `tagged.series` is new.
+- `tagged.combined_views` is new.
+- `tagged.facebook_views` is new.
+- `tagged.remixes` is new.
+- `tagged.ai_label_method` is new.
+- `tagged.camera_glasses` is new.
+- `tagged.camera_glasses_model` is new.
+- `tagged.owner.rounded_counts` is new.
+- `tagged.product_tags` is new.
+- `tagged.location.address` is new.
+- `tagged.location.city` is new.
+- `tagged.audio.artist_username` is new.
+- `tagged.audio.is_trending` is new.
+- `tagged.audio.is_explicit` is new.
+- `tagged.audio.cover_url` is new.
+- `tagged.audio.is_muted` is new.
+- `tagged.audio.muted_reason` is new.
+- `tagged.audio.duration` is new.
+- `tagged.audio.spotify_url` is new.
+- `tagged.audio.source_post_id` is new.
+- `tagged.spoken_language` is new.
+- `tagged.subtitles_url` is new.
+- `tagged.original_width` is new.
+- `tagged.original_height` is new.
+- `tagged.media.has_audio` is new.
+- `tagged.media.alt_text` is new.
+- `tagged.media.caption` is new.
+- `tagged.slide_count` is new.
+- `tagged.linked_reels` is new.
+- `tagged.clip_of` is new.
+- `tagged.preview_comments.attachment` is new.
+- `tagged.preview_comments.url` is new.
+- `tagged.preview_comments.is_by_owner` is new.
+- `highlights.stories.link_url` is new.
+- `highlights.stories.location.address` is new.
+- `highlights.stories.location.city` is new.
+- `stories` is new.
+- `account.bio_mentions` can now be `null`.
+- `account.bio_hashtags` can now be `null`.
+- `account.links` can now be `null`.
+- `account.pronouns` can now be `null`.
+- `email.reason` can now be `profile_hidden`.
+- `email.subject.primary.platform` can now be `xiaohongshu`.
+- `email.emails.evidence.where` can now be `profile_bio`.
+- `email.emails.grade` can now be `risky`.
+- `email.emails.smtp` can now be `unchecked`.
+- `email.emails.kind` can now be `personal`.
+- `email.websites.evidence.where` can now be `profile_bio`.
+- `email.link_pages.evidence.where` can now be `profile_bio`.
+- `email.phones.evidence.where` can now be `profile_bio`.
+- `email.run.ai_calls.purpose` can now be `match_role`.
+- `email.run.ai_calls.purpose` can now be `page_people`.
+- `email.run.skipped.reason` can now be `late`.
+- `email.candidates.evidence.where` can now be `profile_bio`.
+
+### /v2/instagram/post
+
+- `post.title` is new.
+- `post.link` is new.
+- `post.series` is new.
+- `post.combined_views` is new.
+- `post.facebook_views` is new.
+- `post.remixes` is new.
+- `post.ai_label_method` is new.
+- `post.camera_glasses` is new.
+- `post.camera_glasses_model` is new.
+- `post.owner.rounded_counts` is new.
+- `post.product_tags` is new.
+- `post.location.address` is new.
+- `post.location.city` is new.
+- `post.audio.artist_username` is new.
+- `post.audio.is_trending` is new.
+- `post.audio.is_explicit` is new.
+- `post.audio.cover_url` is new.
+- `post.audio.is_muted` is new.
+- `post.audio.muted_reason` is new.
+- `post.audio.duration` is new.
+- `post.audio.spotify_url` is new.
+- `post.audio.source_post_id` is new.
+- `post.spoken_language` is new.
+- `post.subtitles_url` is new.
+- `post.original_width` is new.
+- `post.original_height` is new.
+- `post.media.has_audio` is new.
+- `post.media.alt_text` is new.
+- `post.media.caption` is new.
+- `post.slide_count` is new.
+- `post.linked_reels` is new.
+- `post.clip_of` is new.
+- `post.preview_comments.attachment` is new.
+- `post.preview_comments.url` is new.
+- `post.preview_comments.is_by_owner` is new.
+- `comments.attachment` is new.
+- `comments.url` is new.
+- `comments.is_by_owner` is new.
+- `shares` is new.
+
+### /v2/linkedin/company
+
+- The `ads_countries` input is new.
+- The `ads_impressions_max` input is new.
+- The `ads_impressions_min` input is new.
+- The `ads_keyword` input is new.
+- The `ads_payer` input is new.
+- The `ads_since` input is new.
+- The `ads_sort` input is new.
+- The `ads_targeting_excludes` input is new.
+- The `ads_targeting_includes` input is new.
+- The `ads_until` input is new.
+- The `jobs_date_posted` input is new.
+- The `jobs_easy_apply` input is new.
+- The `jobs_experience_level` input is new.
+- The `jobs_job_type` input is new.
+- The `jobs_since` input is new.
+- The `jobs_sort_by` input is new.
+- The `jobs_until` input is new.
+- `account.kind` is new.
+- `account.tagline` is new.
+- `account.cover_url` is new.
+- `account.rounded_counts` is new.
+- `account.locations` is new.
+- `account.products` is new.
+- `account.affiliated_pages.company_id` is new.
+- `account.affiliated_pages.followers` is new.
+- `account.affiliated_pages.rounded_counts` is new.
+- `account.similar_companies` is new.
+- `posts.company.kind` is new.
+- `posts.company.tagline` is new.
+- `posts.company.cover_url` is new.
+- `posts.company.rounded_counts` is new.
+- `posts.company.locations` is new.
+- `posts.company.products` is new.
+- `posts.company.affiliated_pages.company_id` is new.
+- `posts.company.affiliated_pages.followers` is new.
+- `posts.company.affiliated_pages.rounded_counts` is new.
+- `posts.company.similar_companies` is new.
+- `posts.posts.rounded_counts` is new.
+- `posts.posts.article` is new.
+- `posts.posts.document` is new.
+- `jobs.company.logo_url` is new.
+- `jobs.employment_type` is new.
+- `jobs.seniority_level` is new.
+- `jobs.industries` is new.
+- `job_count.rounded_counts` is new.
+- `ads.advertiser.headline` is new.
+- `ads.posted_by` is new.
+- `ads.sender` is new.
+- `ads.description` is new.
+- `ads.video_files` is new.
+- `ads.cta_text` is new.
+- `ads.buttons` is new.
+- `ads.link_url` is new.
+- `ads.text_links` is new.
+- `ads.cards` is new.
+- `ads.document` is new.
+- `ads.article` is new.
+- `ads.event` is new.
+- `ads.job` is new.
+- `ads.versions` is new.
+- `ads.is_active` is new.
+- `ads.days_active` is new.
+- `ads.last_seen_at` is new.
+- `ads.impressions.by_country.country_code` is new.
+- `ads.impressions.by_country_pending` is new.
+- `account.affiliated_pages.kind` can now be `school`.
+- `posts.company.affiliated_pages.kind` can now be `school`.
+
+### /v2/linkedin/job
+
+- `job.company.logo_url` is new.
+- `job.salary` is new.
+- `job.benefits` is new.
+- `job.hiring_person` is new.
+- `job.easy_apply` is new.
+- `job.similar_jobs` is new.
+- `job.also_viewed` is new.
+
+### /v2/linkedin/person
+
+- `profile.first_name` is new.
+- `profile.last_name` is new.
+- `profile.rounded_counts` is new.
+- `profile.current_company.location` is new.
+- `profile.school` is new.
+- `profile.hidden_sections` is new.
+- `profile.cover_url` is new.
+- `profile.websites` is new.
+- `profile.experience` is new.
+- `profile.education` is new.
+- `profile.languages` is new.
+- `profile.skills` is new.
+- `profile.services` is new.
+- `profile.certifications` is new.
+- `profile.honors` is new.
+- `profile.volunteering` is new.
+- `profile.publications` is new.
+- `profile.patents` is new.
+- `profile.projects` is new.
+- `profile.courses` is new.
+- `profile.test_scores` is new.
+- `profile.organizations` is new.
+- `profile.recommendations` is new.
+- `profile.recommendations_received` is new.
+- `profile.articles` is new.
+- `profile.learning_courses` is new.
+- `profile.similar_profiles` is new.
+- `profile.same_name` is new.
+- `profile.recent_comments` is new.
+- `profile.last_posted_at` is new.
+
+### /v2/linkedin/post
+
+- `post.rounded_counts` is new.
+- `post.image_details` is new.
+- `post.video.title` is new.
+- `post.video.files` is new.
+- `post.video.captions_url` is new.
+- `post.video.duration_seconds` is new.
+- `post.video.width` is new.
+- `post.video.height` is new.
+- `post.article` is new.
+- `post.document` is new.
+- `post.reposted_post` is new.
+- `post.mentions` is new.
+- `post.author.rounded_counts` is new.
+- `post.first_comments.url` is new.
+- `post.first_comments.image_urls` is new.
+- `post.first_comments.author.headline` is new.
+- `post.first_comments.author.photo_url` is new.
+- `post.related` is new.
+- `author.kind` is new.
+- `author.tagline` is new.
+- `author.cover_url` is new.
+- `author.rounded_counts` is new.
+- `author.locations` is new.
+- `author.products` is new.
+- `author.affiliated_pages.company_id` is new.
+- `author.affiliated_pages.followers` is new.
+- `author.affiliated_pages.rounded_counts` is new.
+- `author.similar_companies` is new.
+- `author.affiliated_pages.kind` can now be `school`.
+
+### /v2/meta_ads/ad
+
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `versions_status` input is new.
+- The `callback_authorization` input is new.
+- `ad.advertiser.instagram_username` is new.
+- `ad.advertiser.categories` is new.
+- `ad.posted_as.instagram_username` is new.
+- `ad.posted_as.categories` is new.
+- `ad.partner.instagram_username` is new.
+- `ad.partner.categories` is new.
+- `ad.is_partnership_ad` is new.
+- `ad.last_seen_at` is new.
+- `ad.active_seconds` is new.
+- `ad.byline` is new.
+- `ad.disclaimer_label` is new.
+- `ad.disclaimer_country` is new.
+- `ad.spend_min` is new.
+- `ad.spend_max` is new.
+- `ad.impressions_min` is new.
+- `ad.impressions_max` is new.
+- `ad.reach_min` is new.
+- `ad.reach_max` is new.
+- `ad.is_sensitive` is new.
+- `ad.is_eu_transparency_eligible` is new.
+- `ad.has_reach_data` is new.
+- `ad.hide_data_status` is new.
+- `ad.state_media_label` is new.
+- `ad.limited_delivery` is new.
+- `ad.is_financial_services` is new.
+- `ad.brazil_tax_id` is new.
+- `ad.is_reshared` is new.
+- `ad.reshared_from` is new.
+- `ad.event` is new.
+- `ad.extra_images` is new.
+- `ad.extra_videos` is new.
+- `ad.extra_texts` is new.
+- `ad.extra_links` is new.
+- `ad.creatives.resized_image_url` is new.
+- `ad.creatives.video_hd_url` is new.
+- `ad.creatives.video_sd_url` is new.
+- `ad.creatives.duration_seconds` is new.
+- `ad.creatives.link_caption` is new.
+- `audience` is new.
+- `products` is new.
+- `versions` is new.
+
+### /v2/meta_ads/advertiser
+
+- The `about_country` input is new.
+- The `ads_ad_category` input is new.
+- The `ads_audience_sizes` input is new.
+- The `ads_count_ad_category` input is new.
+- The `ads_count_audience_sizes` input is new.
+- The `ads_count_country` input is new.
+- The `ads_count_languages` input is new.
+- The `ads_count_media_type` input is new.
+- The `ads_count_payer` input is new.
+- The `ads_count_platforms` input is new.
+- The `ads_count_query` input is new.
+- The `ads_count_regions` input is new.
+- The `ads_count_status` input is new.
+- The `ads_country` input is new.
+- The `ads_exclude_ids` input is new.
+- The `ads_languages` input is new.
+- The `ads_media_type` input is new.
+- The `ads_payer` input is new.
+- The `ads_platforms` input is new.
+- The `ads_query` input is new.
+- The `ads_regions` input is new.
+- The `ads_since` input is new.
+- The `ads_sort_by` input is new.
+- The `ads_status` input is new.
+- The `ads_until` input is new.
+- The `targeting_period_days` input is new.
+- `email` also takes `fast`.
+- `email` also takes `thorough`.
+- `advertiser.verification` is new.
+- `advertiser.entity_type` is new.
+- `advertiser.country` is new.
+- `ads.advertiser.instagram_username` is new.
+- `ads.advertiser.categories` is new.
+- `ads.posted_as.instagram_username` is new.
+- `ads.posted_as.categories` is new.
+- `ads.partner.instagram_username` is new.
+- `ads.partner.categories` is new.
+- `ads.is_partnership_ad` is new.
+- `ads.last_seen_at` is new.
+- `ads.active_seconds` is new.
+- `ads.byline` is new.
+- `ads.disclaimer_label` is new.
+- `ads.disclaimer_country` is new.
+- `ads.spend_min` is new.
+- `ads.spend_max` is new.
+- `ads.impressions_min` is new.
+- `ads.impressions_max` is new.
+- `ads.reach_min` is new.
+- `ads.reach_max` is new.
+- `ads.is_sensitive` is new.
+- `ads.is_eu_transparency_eligible` is new.
+- `ads.has_reach_data` is new.
+- `ads.hide_data_status` is new.
+- `ads.state_media_label` is new.
+- `ads.limited_delivery` is new.
+- `ads.is_financial_services` is new.
+- `ads.brazil_tax_id` is new.
+- `ads.is_reshared` is new.
+- `ads.reshared_from` is new.
+- `ads.event` is new.
+- `ads.extra_images` is new.
+- `ads.extra_videos` is new.
+- `ads.extra_texts` is new.
+- `ads.extra_links` is new.
+- `ads.creatives.resized_image_url` is new.
+- `ads.creatives.video_hd_url` is new.
+- `ads.creatives.video_sd_url` is new.
+- `ads.creatives.duration_seconds` is new.
+- `ads.creatives.link_caption` is new.
+- `about` is new.
+- `targeting` is new.
+- `ads_count` is new.
+- `email` is new.
+
+### /v2/search/bing
+
+- The `cached` input is new.
+- The `cursor` input is new.
+- The `items` input is new.
+- The `language` input is new.
+- The `mode` input is new.
+- The `q` input is new.
+- The `region` input is new.
+- `query` is new.
+- `country` is new.
+- `language` is new.
+- `results_count` is new.
+- `spell` is new.
+- `quotes_dropped` is new.
+- `search_url` is new.
+- `rank` is new.
+- `title` is new.
+- `url` is new.
+- `domain` is new.
+- `snippet` is new.
+- `breadcrumb` is new.
+- `page` is new.
+- `url_resolved` is new.
+- `related_searches` is new.
+- `next_cursor` is new.
+- `has_more` is new.
+- `version` is new.
+- `status_code` is new.
+- `status_message` is new.
+- `time` is new.
+- `cost` is new.
+- `tasks_count` is new.
+- `tasks_error` is new.
+- `tasks` is new.
+
+### /v2/search/duckduckgo
+
+- The `items` input is new.
+- The `kl` input is new.
+- The `mode` input is new.
+- The `q` input is new.
+- The `region` input is new.
+- The `time_range` input is new.
+- `query` is new.
+- `country` is new.
+- `language` is new.
+- `results_count` is new.
+- `spell` is new.
+- `quotes_dropped` is new.
+- `search_url` is new.
+- `rank` is new.
+- `title` is new.
+- `url` is new.
+- `domain` is new.
+- `snippet` is new.
+- `breadcrumb` is new.
+- `page` is new.
+- `url_resolved` is new.
+- `related_searches` is new.
+- `next_cursor` is new.
+- `has_more` is new.
+- `version` is new.
+- `status_code` is new.
+- `status_message` is new.
+- `time` is new.
+- `cost` is new.
+- `tasks_count` is new.
+- `tasks_error` is new.
+- `tasks` is new.
+
+### /v2/search/google
+
+- The `cached` input is new.
+- The `country` input is new.
+- The `cursor` input is new.
+- The `items` input is new.
+- The `language` input is new.
+- The `link_within_ms` input is new.
+- The `mode` input is new.
+- The `q` input is new.
+- The `region` input is new.
+- The `resolve_first` input is new.
+- The `resolve_links` input is new.
+- The `time_range` input is new.
+- `query` is new.
+- `country` is new.
+- `language` is new.
+- `results_count` is new.
+- `spell` is new.
+- `quotes_dropped` is new.
+- `search_url` is new.
+- `rank` is new.
+- `title` is new.
+- `url` is new.
+- `domain` is new.
+- `snippet` is new.
+- `breadcrumb` is new.
+- `page` is new.
+- `url_resolved` is new.
+- `related_searches` is new.
+- `next_cursor` is new.
+- `has_more` is new.
+- `version` is new.
+- `status_code` is new.
+- `status_message` is new.
+- `time` is new.
+- `cost` is new.
+- `tasks_count` is new.
+- `tasks_error` is new.
+- `tasks` is new.
+
+### /v2/threads/creator
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `handle` input is new.
+- The `include` input is new.
+- The `media_since` input is new.
+- The `media_until` input is new.
+- The `posts_since` input is new.
+- The `posts_until` input is new.
+- The `replies_since` input is new.
+- The `replies_until` input is new.
+- The `url` input is new.
+- The `user_id` input is new.
+- The `callback_authorization` input is new.
+- `email` also takes `fast`.
+- `email` also takes `thorough`.
+- `account` is new.
+- `posts` is new.
+- `replies` is new.
+- `reposts` is new.
+- `media` is new.
+- `email` is new.
+- `about` is new.
+
+### /v2/threads/post
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `comments_order` input is new.
+- The `cursor` input is new.
+- The `include` input is new.
+- The `post_id` input is new.
+- The `url` input is new.
+- The `callback_authorization` input is new.
+- `post` is new.
+- `views` is new.
+- `comments` is new.
+- `thread` is new.
+- `parents` is new.
+
+### /v2/tiktok/creator
+
+- `files` also takes `image`.
+- The `mentions_since` input is new.
+- The `mentions_until` input is new.
+- The `posts_exclude_pinned` input is new.
+- The `posts_max_likes` input is new.
+- The `posts_min_likes` input is new.
+- The `posts_sort` input is new.
+- `account.app_store_url` is new.
+- `account.google_play_url` is new.
+- `account.rounded_counts` is new.
+- `account.username_changed_at` is new.
+- `account.display_name_changed_at` is new.
+- `account.likes_given` is new.
+- `account.live_room_id` is new.
+- `account.scheduled_lives` is new.
+- `account.are_likes_public` is new.
+- `account.has_story` is new.
+- `posts.country` is new.
+- `posts.spoken_language` is new.
+- `posts.on_screen_text` is new.
+- `posts.hashtag_details` is new.
+- `posts.animated_cover_url` is new.
+- `posts.qualities` is new.
+- `posts.links` is new.
+- `posts.products` is new.
+- `posts.warnings` is new.
+- `posts.suggested_searches` is new.
+- `posts.sound.play_url` is new.
+- `posts.sound.is_commercial_use_allowed` is new.
+- `posts.sound.apple_music_id` is new.
+- `posts.sound.spotify_id` is new.
+- `posts.is_muted` is new.
+- `posts.place.category` is new.
+- `posts.place.city_geonames_id` is new.
+- `posts.place.country_geonames_id` is new.
+- `posts.search_badges` is new.
+- `posts.effect_details` is new.
+- `posts.is_paid_partnership` is new.
+- `posts.partner_brand` is new.
+- `posts.partner_brand_handle` is new.
+- `posts.has_ai_label` is new.
+- `posts.duet_of_video_id` is new.
+- `posts.author.state_media_label` is new.
+- `followers.rounded_counts` is new.
+- `following.rounded_counts` is new.
+- `email.subject.username` is new.
+- `email.emails.domain` is new.
+- `email.emails.belongs_by` is new.
+- `email.run.queued_ms` is new.
+- `reposts` is new.
+- `stories` is new.
+- `mentions` is new.
+- `stats` is new.
+- `live` is new.
+- `collections` is new.
+- `liked` is new.
+- `transcripts` is new.
+- `account.is_private` can now be `null`.
+- `posts.photos` can now be `null`.
+- `posts.caption_languages` can now be `null`.
+- `posts.labels` can now be `null`.
+- `posts.effects` can now be `null`.
+- `followers.is_private` can now be `null`.
+- `following.is_private` can now be `null`.
+- `email.reason` can now be `profile_hidden`.
+- `email.subject.primary.platform` can now be `xiaohongshu`.
+- `email.emails.evidence.where` can now be `profile_bio`.
+- `email.emails.grade` can now be `risky`.
+- `email.emails.smtp` can now be `unchecked`.
+- `email.emails.kind` can now be `personal`.
+- `email.websites.evidence.where` can now be `profile_bio`.
+- `email.link_pages.evidence.where` can now be `profile_bio`.
+- `email.phones.evidence.where` can now be `profile_bio`.
+- `email.run.ai_calls.purpose` can now be `match_role`.
+- `email.run.ai_calls.purpose` can now be `page_people`.
+- `email.run.skipped.reason` can now be `late`.
+- `email.candidates.evidence.where` can now be `profile_bio`.
+- `posts.author.rounded_counts` is no longer `following`.
+
+### /v2/tiktok/post
+
+- The `comments_replies` input is new.
+- `files` also takes `image`.
+- The `region` input is new.
+- The `transcript_language` input is new.
+- `post.country` is new.
+- `post.spoken_language` is new.
+- `post.on_screen_text` is new.
+- `post.hashtag_details` is new.
+- `post.animated_cover_url` is new.
+- `post.qualities` is new.
+- `post.links` is new.
+- `post.products` is new.
+- `post.warnings` is new.
+- `post.suggested_searches` is new.
+- `post.sound.play_url` is new.
+- `post.sound.is_commercial_use_allowed` is new.
+- `post.sound.apple_music_id` is new.
+- `post.sound.spotify_id` is new.
+- `post.is_muted` is new.
+- `post.place.category` is new.
+- `post.place.city_geonames_id` is new.
+- `post.place.country_geonames_id` is new.
+- `post.search_badges` is new.
+- `post.effect_details` is new.
+- `post.is_paid_partnership` is new.
+- `post.partner_brand` is new.
+- `post.partner_brand_handle` is new.
+- `post.has_ai_label` is new.
+- `post.duet_of_video_id` is new.
+- `post.author.state_media_label` is new.
+- `comments.is_by_creator` is new.
+- `comments.image_urls` is new.
+- `comments.sticker_url` is new.
+- `comments.attachment` is new.
+- `comments.mentions` is new.
+- `comments.replies_items` is new.
+- `transcript.source` is new.
+- `transcript.segments` is new.
+- `transcript.duration_s` is new.
+- `transcript.has_speech` is new.
+- `related.country` is new.
+- `related.spoken_language` is new.
+- `related.on_screen_text` is new.
+- `related.hashtag_details` is new.
+- `related.animated_cover_url` is new.
+- `related.qualities` is new.
+- `related.links` is new.
+- `related.products` is new.
+- `related.warnings` is new.
+- `related.suggested_searches` is new.
+- `related.sound.play_url` is new.
+- `related.sound.is_commercial_use_allowed` is new.
+- `related.sound.apple_music_id` is new.
+- `related.sound.spotify_id` is new.
+- `related.is_muted` is new.
+- `related.place.category` is new.
+- `related.place.city_geonames_id` is new.
+- `related.place.country_geonames_id` is new.
+- `related.search_badges` is new.
+- `related.effect_details` is new.
+- `related.is_paid_partnership` is new.
+- `related.partner_brand` is new.
+- `related.partner_brand_handle` is new.
+- `related.has_ai_label` is new.
+- `related.duet_of_video_id` is new.
+- `related.author.state_media_label` is new.
+- `post.photos` can now be `null`.
+- `post.caption_languages` can now be `null`.
+- `post.labels` can now be `null`.
+- `post.effects` can now be `null`.
+- `related.photos` can now be `null`.
+- `related.caption_languages` can now be `null`.
+- `related.labels` can now be `null`.
+- `related.effects` can now be `null`.
+- `post.author.rounded_counts` is no longer `following`.
+- `related.author.rounded_counts` is no longer `following`.
+
+### /v2/tiktok_shop/creator
+
+- The `cursor` input is new.
+- The `files` input is new.
+- The `handle` input is new.
+- The `include` input is new.
+- The `uid` input is new.
+- The `url` input is new.
+- `email` also takes `fast`.
+- `email` also takes `thorough`.
+- `creator` is new.
+- `videos` is new.
+- `email` is new.
+
+### /v2/tiktok_shop/product
+
+- The `cached` input is new.
+- The `cursor` input is new.
+- The `files` input is new.
+- The `include` input is new.
+- The `product_id` input is new.
+- The `region` input is new.
+- The `url` input is new.
+- `product` is new.
+- `videos` is new.
+- `creators` is new.
+
+### /v2/tiktok_shop/shop
+
+- The `cursor` input is new.
+- The `files` input is new.
+- The `include` input is new.
+- The `region` input is new.
+- The `seller_id` input is new.
+- The `url` input is new.
+- `shop` is new.
+- `products` is new.
+- `creators` is new.
+- `videos` is new.
+
+### /v2/x/creator
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `handle` input is new.
+- The `include` input is new.
+- The `posts_exclude_pinned` input is new.
+- The `posts_exclude_reposts` input is new.
+- The `posts_media` input is new.
+- The `posts_since` input is new.
+- The `posts_since_id` input is new.
+- The `posts_until` input is new.
+- The `url` input is new.
+- The `user_id` input is new.
+- The `callback_authorization` input is new.
+- `account` is new.
+- `posts` is new.
+- `top_posts` is new.
+- `highlights` is new.
+- `similar` is new.
+
+### /v2/x/post
+
+- The `cached` input is new.
+- The `callback_url` input is new.
+- The `cursor` input is new.
+- The `include` input is new.
+- The `transcript_language` input is new.
+- The `tweet_id` input is new.
+- The `url` input is new.
+- The `callback_authorization` input is new.
+- `post` is new.
+- `comments` is new.
+- `thread` is new.
+- `author` is new.
+- `transcript` is new.
+- `edits` is new.
+
+### /v2/xiaohongshu/creator
+
+- `account.bio_en` is new.
+- `account.college` is new.
+- `account.recent_notes.rounded_counts` is new.
+
+### /v2/xiaohongshu/note
+
+- `note.share_url` is new.
+- `note.place` is new.
+- `note.topics.name_en` is new.
+- `note.images.original_url` is new.
+- `note.images.url_en` is new.
+- `note.video.original_url` is new.
+- `note.video.files` is new.
+- `note.video.has_audio` is new.
+- `note.video.chapters` is new.
+- `note.author.red_id` is new.
+- `note.author.is_live` is new.
+- `note.author.live_room_id` is new.
+- `note.author.live_started_at` is new.
+- `note.author.live_has_products` is new.
+- `note.author_statement` is new.
+- `note.platform_notice` is new.
+- `comments.ip_location` is new.
+- `comments.rounded_counts` is new.
+- `comments.images.original_url` is new.
+- `comments.voice` is new.
+- `comments.author.red_id` is new.
+- `comments.author.is_live` is new.
+- `comments.author.live_room_id` is new.
+- `comments.author.live_started_at` is new.
+- `comments.author.live_has_products` is new.
+- `comments.first_replies.ip_location` is new.
+- `comments.first_replies.rounded_counts` is new.
+- `comments.first_replies.images.original_url` is new.
+- `comments.first_replies.voice` is new.
+- `comments.first_replies.author.red_id` is new.
+- `comments.first_replies.author.is_live` is new.
+- `comments.first_replies.author.live_room_id` is new.
+- `comments.first_replies.author.live_started_at` is new.
+- `comments.first_replies.author.live_has_products` is new.
+- `comments.first_replies.reply_to.red_id` is new.
+- `comments.first_replies.reply_to.is_live` is new.
+- `comments.first_replies.reply_to.live_room_id` is new.
+- `comments.first_replies.reply_to.live_started_at` is new.
+- `comments.first_replies.reply_to.live_has_products` is new.
+- `note.id` can now be `null`.
+- `note.author.user_id` can now be `null`.
+- `comments.author.user_id` can now be `null`.
+- `comments.first_replies.author.user_id` can now be `null`.
+- `comments.first_replies.reply_to.user_id` can now be `null`.
+
+### /v2/youtube/creator
+
+- The `account_language` input is new.
+- The `community_posts_since` input is new.
+- The `community_posts_until` input is new.
+- The `lives_include_extras` input is new.
+- The `lives_language` input is new.
+- The `lives_paid_only` input is new.
+- The `lives_since` input is new.
+- The `lives_sort` input is new.
+- The `lives_stop_at_id` input is new.
+- The `lives_until` input is new.
+- The `playlists_sort` input is new.
+- The `posts_include_extras` input is new.
+- The `posts_language` input is new.
+- The `posts_paid_only` input is new.
+- The `posts_sort` input is new.
+- The `posts_stop_at_id` input is new.
+- The `posts_until` input is new.
+- The `shorts_include_extras` input is new.
+- The `shorts_language` input is new.
+- The `shorts_paid_only` input is new.
+- The `shorts_since` input is new.
+- The `shorts_sort` input is new.
+- The `shorts_stop_at_id` input is new.
+- The `shorts_until` input is new.
+- `account.rounded_counts` is new.
+- `account.keywords` is new.
+- `account.country_code` is new.
+- `account.uploads_playlist_id` is new.
+- `account.trailer_video_id` is new.
+- `account.is_verified_artist` is new.
+- `account.has_memberships` is new.
+- `account.is_live_now` is new.
+- `account.is_family_safe` is new.
+- `account.available_countries` is new.
+- `account.artist_bio` is new.
+- `account.facebook_profile` is new.
+- `posts.rounded_counts` is new.
+- `posts.channel.is_verified` is new.
+- `posts.channel.subscribers` is new.
+- `posts.channel.rounded_counts` is new.
+- `posts.collaborators.is_verified` is new.
+- `posts.collaborators.subscribers` is new.
+- `posts.collaborators.rounded_counts` is new.
+- `posts.live.viewers` is new.
+- `posts.live.rounded_counts` is new.
+- `posts.description_snippet` is new.
+- `posts.badges` is new.
+- `posts.is_age_restricted` is new.
+- `posts.is_members_only` is new.
+- `posts.music` is new.
+- `posts.description_links` is new.
+- `posts.location` is new.
+- `posts.license` is new.
+- `posts.thumbnails` is new.
+- `posts.original_title` is new.
+- `posts.spoken_language` is new.
+- `posts.chapters` is new.
+- `posts.chapters_auto_generated` is new.
+- `posts.most_replayed` is new.
+- `posts.products` is new.
+- `posts.is_paid` is new.
+- `posts.purchase_options` is new.
+- `posts.cards` is new.
+- `posts.end_screen` is new.
+- `posts.audio_tracks` is new.
+- `posts.album` is new.
+- `posts.game` is new.
+- `posts.people_mentioned` is new.
+- `posts.ai_summary` is new.
+- `posts.made_with_ai` is new.
+- `posts.is_auto_dubbed` is new.
+- `posts.how_this_was_made` is new.
+- `posts.label` is new.
+- `posts.max_quality` is new.
+- `posts.is_family_safe` is new.
+- `posts.is_unlisted` is new.
+- `posts.is_embeddable` is new.
+- `posts.available_countries` is new.
+- `posts.educational_levels` is new.
+- `posts.unplayable_reason` is new.
+- `posts.sound` is new.
+- `posts.earns_commission` is new.
+- `posts.linked_video` is new.
+- `shorts.rounded_counts` is new.
+- `shorts.channel.is_verified` is new.
+- `shorts.channel.subscribers` is new.
+- `shorts.channel.rounded_counts` is new.
+- `shorts.collaborators.is_verified` is new.
+- `shorts.collaborators.subscribers` is new.
+- `shorts.collaborators.rounded_counts` is new.
+- `shorts.live.viewers` is new.
+- `shorts.live.rounded_counts` is new.
+- `shorts.description_snippet` is new.
+- `shorts.badges` is new.
+- `shorts.is_age_restricted` is new.
+- `shorts.is_members_only` is new.
+- `shorts.music` is new.
+- `shorts.description_links` is new.
+- `shorts.location` is new.
+- `shorts.license` is new.
+- `shorts.thumbnails` is new.
+- `shorts.original_title` is new.
+- `shorts.spoken_language` is new.
+- `shorts.chapters` is new.
+- `shorts.chapters_auto_generated` is new.
+- `shorts.most_replayed` is new.
+- `shorts.products` is new.
+- `shorts.is_paid` is new.
+- `shorts.purchase_options` is new.
+- `shorts.cards` is new.
+- `shorts.end_screen` is new.
+- `shorts.audio_tracks` is new.
+- `shorts.album` is new.
+- `shorts.game` is new.
+- `shorts.people_mentioned` is new.
+- `shorts.ai_summary` is new.
+- `shorts.made_with_ai` is new.
+- `shorts.is_auto_dubbed` is new.
+- `shorts.how_this_was_made` is new.
+- `shorts.label` is new.
+- `shorts.max_quality` is new.
+- `shorts.is_family_safe` is new.
+- `shorts.is_unlisted` is new.
+- `shorts.is_embeddable` is new.
+- `shorts.available_countries` is new.
+- `shorts.educational_levels` is new.
+- `shorts.unplayable_reason` is new.
+- `shorts.sound` is new.
+- `shorts.earns_commission` is new.
+- `shorts.linked_video` is new.
+- `lives.rounded_counts` is new.
+- `lives.channel.is_verified` is new.
+- `lives.channel.subscribers` is new.
+- `lives.channel.rounded_counts` is new.
+- `lives.collaborators.is_verified` is new.
+- `lives.collaborators.subscribers` is new.
+- `lives.collaborators.rounded_counts` is new.
+- `lives.live.viewers` is new.
+- `lives.live.rounded_counts` is new.
+- `lives.description_snippet` is new.
+- `lives.badges` is new.
+- `lives.is_age_restricted` is new.
+- `lives.is_members_only` is new.
+- `lives.music` is new.
+- `lives.description_links` is new.
+- `lives.location` is new.
+- `lives.license` is new.
+- `lives.thumbnails` is new.
+- `lives.original_title` is new.
+- `lives.spoken_language` is new.
+- `lives.chapters` is new.
+- `lives.chapters_auto_generated` is new.
+- `lives.most_replayed` is new.
+- `lives.products` is new.
+- `lives.is_paid` is new.
+- `lives.purchase_options` is new.
+- `lives.cards` is new.
+- `lives.end_screen` is new.
+- `lives.audio_tracks` is new.
+- `lives.album` is new.
+- `lives.game` is new.
+- `lives.people_mentioned` is new.
+- `lives.ai_summary` is new.
+- `lives.made_with_ai` is new.
+- `lives.is_auto_dubbed` is new.
+- `lives.how_this_was_made` is new.
+- `lives.label` is new.
+- `lives.max_quality` is new.
+- `lives.is_family_safe` is new.
+- `lives.is_unlisted` is new.
+- `lives.is_embeddable` is new.
+- `lives.available_countries` is new.
+- `lives.educational_levels` is new.
+- `lives.unplayable_reason` is new.
+- `lives.sound` is new.
+- `lives.earns_commission` is new.
+- `lives.linked_video` is new.
+- `email.subject.username` is new.
+- `email.emails.domain` is new.
+- `email.emails.belongs_by` is new.
+- `email.run.queued_ms` is new.
+- `stats` is new.
+- `playlists.type` is new.
+- `playlists.channel.is_verified` is new.
+- `playlists.channel.subscribers` is new.
+- `playlists.channel.rounded_counts` is new.
+- `podcasts` is new.
+- `releases` is new.
+- `courses` is new.
+- `featured_channels` is new.
+- `community_posts` is new.
+- `store` is new.
+- `account.is_verified` can now be `null`.
+- `email.reason` can now be `profile_hidden`.
+- `email.subject.primary.platform` can now be `xiaohongshu`.
+- `email.emails.evidence.where` can now be `profile_bio`.
+- `email.emails.grade` can now be `risky`.
+- `email.emails.smtp` can now be `unchecked`.
+- `email.emails.kind` can now be `personal`.
+- `email.websites.evidence.where` can now be `profile_bio`.
+- `email.link_pages.evidence.where` can now be `profile_bio`.
+- `email.phones.evidence.where` can now be `profile_bio`.
+- `email.run.ai_calls.purpose` can now be `match_role`.
+- `email.run.ai_calls.purpose` can now be `page_people`.
+- `email.run.skipped.reason` can now be `late`.
+- `email.candidates.evidence.where` can now be `profile_bio`.
+
+### /v2/youtube/post
+
+- The `comments_order` input is new.
+- The `comments_query` input is new.
+- The `comments_replies` input is new.
+- The `comments_since` input is new.
+- The `comments_until` input is new.
+- The `post_language` input is new.
+- The `sponsors_language` input is new.
+- The `subtitles_format` input is new.
+- The `subtitles_language` input is new.
+- The `transcript_language` input is new.
+- The `transcript_word_times` input is new.
+- The `video_height` input is new.
+- `post.rounded_counts` is new.
+- `post.channel.is_verified` is new.
+- `post.channel.subscribers` is new.
+- `post.channel.rounded_counts` is new.
+- `post.collaborators.is_verified` is new.
+- `post.collaborators.subscribers` is new.
+- `post.collaborators.rounded_counts` is new.
+- `post.live.viewers` is new.
+- `post.live.rounded_counts` is new.
+- `post.description_snippet` is new.
+- `post.badges` is new.
+- `post.is_age_restricted` is new.
+- `post.is_members_only` is new.
+- `post.music` is new.
+- `post.description_links` is new.
+- `post.location` is new.
+- `post.license` is new.
+- `post.thumbnails` is new.
+- `post.original_title` is new.
+- `post.spoken_language` is new.
+- `post.chapters` is new.
+- `post.chapters_auto_generated` is new.
+- `post.most_replayed` is new.
+- `post.products` is new.
+- `post.is_paid` is new.
+- `post.purchase_options` is new.
+- `post.cards` is new.
+- `post.end_screen` is new.
+- `post.audio_tracks` is new.
+- `post.album` is new.
+- `post.game` is new.
+- `post.people_mentioned` is new.
+- `post.ai_summary` is new.
+- `post.made_with_ai` is new.
+- `post.is_auto_dubbed` is new.
+- `post.how_this_was_made` is new.
+- `post.label` is new.
+- `post.max_quality` is new.
+- `post.is_family_safe` is new.
+- `post.is_unlisted` is new.
+- `post.is_embeddable` is new.
+- `post.available_countries` is new.
+- `post.educational_levels` is new.
+- `post.unplayable_reason` is new.
+- `post.sound` is new.
+- `post.earns_commission` is new.
+- `post.linked_video` is new.
+- `comments.url` is new.
+- `comments.links` is new.
+- `comments.is_edited` is new.
+- `comments.rounded_counts` is new.
+- `comments.author.is_verified_artist` is new.
+- `comments.author.membership` is new.
+- `comments.is_hearted` is new.
+- `comments.image_url` is new.
+- `comments.attachment` is new.
+- `comments.replies_items` is new.
+- `related` is new.
+- `live_chat` is new.
+- `transcript.words` is new.
+- `transcript.source` is new.
+- `transcript.duration_s` is new.
+- `transcript.has_speech` is new.
+- `subtitles` is new.
+

@@ -3,8 +3,9 @@ from __future__ import annotations
 import os
 import random
 import time
+import uuid
 from http import HTTPStatus
-from typing import Any, Dict, Iterator, Mapping, Optional, Type, TypeVar
+from typing import Any, Dict, Iterator, Literal, Mapping, Optional, Type, TypeVar
 
 import httpx
 
@@ -17,6 +18,8 @@ A = TypeVar("A", bound=Answer)
 M = TypeVar("M", bound=Model)
 
 DEFAULT_BASE_URL = "https://api.virev.ai"
+#: What a share link opens.
+LinkOpens = Literal["post", "account"]
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 
@@ -30,6 +33,12 @@ class VirevError(Exception):
         self.message = message
         self.request_id = request_id
         self.body = body
+
+    @property
+    def link_opens(self) -> Optional[LinkOpens]:
+        """What the link you sent opens, when the API refused a share link of another kind than the call reads."""
+        error = self.body.get("error") if isinstance(self.body, dict) else None
+        return error.get("link_opens") if isinstance(error, dict) else None
 
 
 class BadRequestError(VirevError):
@@ -57,7 +66,8 @@ class RateLimitError(VirevError):
 
 
 class ServerError(VirevError):
-    """5xx: the API or a platform failed, after the client's own retries. A failed call is never billed."""
+    """5xx: the API or a platform failed, after the client's own retries. A failed call is not billed, except that a
+    batch or dataset with the code `billing_unconfirmed` may be."""
 
 
 ERRORS: Dict[int, Type[VirevError]] = {
@@ -103,9 +113,22 @@ class Virev(Resources):
     def close(self) -> None:
         self._http.close()
 
-    def request(self, method: str, path: str, params: Optional[Mapping[str, Any]] = None, json: Any = None) -> Any:
-        """Call any API path, such as a /v1 route, and return the parsed JSON answer."""
-        return self._call(method, path, dict(params or {}), json)
+    def request(
+        self,
+        method: str,
+        path: str,
+        params: Optional[Mapping[str, Any]] = None,
+        json: Any = None,
+        idempotency_key: Optional[str] = None,
+    ) -> Any:
+        """Call any API path, typed or not, and return the parsed JSON answer.
+
+        A batch, dataset or job sent again with the same `idempotency_key` answers the first one and is not charged
+        again. A POST without one gets a new key, which its own retries reuse. Pass your own to repeat the call
+        yourself, such as after a crash or a timeout.
+        """
+        key = idempotency_key or (str(uuid.uuid4()) if method.upper() == "POST" else None)
+        return self._call(method, path, dict(params or {}), json, {"Idempotency-Key": key} if key else None)
 
     def _call(
         self,
@@ -145,8 +168,10 @@ class Virev(Resources):
             kept = {k: v for k, v in query.items() if k in subject.fields or not k.startswith(others)}
             again = {**kept, "include": entries[0] if entries else part, "cursor": cursor}
             answer = self._answer(subject, again, headers)
-            _raise_if_job(answer, part)
-            return getattr(answer, _attr(subject, part))
+            page = getattr(answer, _attr(subject, part))
+            if page is None:
+                _raise_if_job(answer, part)
+            return page
 
         cls = subject.answer_class(query.get("include", ""))
         return cls(self._call("GET", subject.path, query, headers=headers), fetch)  # type: ignore[return-value]
@@ -166,9 +191,10 @@ class Virev(Resources):
             raise TypeError(f"name exactly one list part to read item by item: {names}")
         part = lists[0].split(":")[0].split("@")[0]
         answer = self._answer(subject, query, {})
-        _raise_if_job(answer, part)
         page = getattr(answer, _attr(subject, part))
-        if page is not None:
+        if page is None:
+            _raise_if_job(answer, part)
+        else:
             yield from page.auto_paging_iter()
 
     def _send(

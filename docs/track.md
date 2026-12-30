@@ -16,15 +16,15 @@ client = Virev()  # reads VIREV_API_KEY
 
 `client.request` calls each of these with the same key, retries and errors, and returns the JSON answer.
 
-| Endpoint                           | What it reads      | Use it to                               | Price |
-| ---------------------------------- | ------------------ | --------------------------------------- | ----- |
-| `GET /v2/track`                    | List tracks        | See every account watch you run         | Free  |
-| `POST /v2/track`                   | Start a track      | Watch accounts on a schedule            | Free  |
-| `GET /v2/track/{track_id}`         | Track and its runs | Check one watch's settings and last run | Free  |
-| `DELETE /v2/track/{track_id}`      | Delete a track     | Stop watching and drop its history      | Free  |
-| `GET /v2/track/{track_id}/history` | Track history      | See how an account changed over time    | Free  |
-| `POST /v2/track/{track_id}/pause`  | Pause a track      | Pause a watch for a while               | Free  |
-| `POST /v2/track/{track_id}/resume` | Resume a track     | Start a paused watch again              | Free  |
+| Endpoint                           | What it reads      | Use it to                               | Price                         |
+| ---------------------------------- | ------------------ | --------------------------------------- | ----------------------------- |
+| `GET /v2/track`                    | List tracks        | See every account watch you run         | Free                          |
+| `POST /v2/track`                   | Start a track      | Watch accounts on a schedule            | No charge for the call itself |
+| `GET /v2/track/{track_id}`         | Track and its runs | Check one watch's settings and last run | Free                          |
+| `DELETE /v2/track/{track_id}`      | Delete a track     | Stop watching and drop its history      | Free                          |
+| `GET /v2/track/{track_id}/history` | Track history      | See how an account changed over time    | Free                          |
+| `POST /v2/track/{track_id}/pause`  | Pause a track      | Pause a watch for a while               | No charge for the call itself |
+| `POST /v2/track/{track_id}/resume` | Resume a track     | Start a paused watch again              | No charge for the call itself |
 
 ```python
 data = client.request("POST", "/v2/track", json={"endpoint": "/v2/instagram/creator", "inputs": ["nike"], "options": {"include": "account"}, "interval": "1d"})

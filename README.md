@@ -1,6 +1,6 @@
 # virev
 
-The Python client for the [api.virev.ai](https://api.virev.ai) Social Data API. It covers the `/v2` subjects of Instagram, TikTok, YouTube, Meta Ads, LinkedIn and Xiaohongshu (a creator and a post on the first three, an advertiser and an ad on Meta Ads, a person, a company, a post and a job on LinkedIn, and a creator and a note on Xiaohongshu), plus the job routes. The other endpoints, such as the `/v2/raw` reads of every network, have no typed method yet, and `client.request` calls them.
+The Python client for the [api.virev.ai](https://api.virev.ai) Social Data API. It has one namespace per network and one method per subject, such as `client.instagram.creator` and `client.instagram.post`, plus the job routes. The other endpoints, such as the `/v2/raw` reads of every network, have no typed method, and `client.request` calls them.
 
 ## Install
 
@@ -14,63 +14,94 @@ It needs Python 3.9 or newer and depends on `httpx` only. `to_pandas()` also nee
 
 ## Platforms and endpoints
 
-The API has 199 endpoints. The SDK has a typed method for 17 of them, and `client.request` calls the rest with the same key, retries and errors. Each page below lists one platform's endpoints with their prices.
+The API has 404 endpoints. The SDK has a typed method for 31 of them, and `client.request` calls the rest with the same key, retries and errors. Each page below lists one platform's endpoints with their prices.
 
 ### Networks
 
-| Network                              | What you can read                                                                                                                                                                                                                                                         | Typed methods | Endpoints |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------- |
-| [Instagram](docs/instagram.md)       | Creator, Post, Profile, Posts and reels, Story highlights, Post comments, Related accounts, Stories in a highlight, Profile from embed page, Location details and 16 more                                                                                                 | 2             | 27        |
-| [Instagram DM](docs/instagram-dm.md) | Send outreach and Check conversation                                                                                                                                                                                                                                      | 0             | 2         |
-| [TikTok](docs/tiktok.md)             | Creator, Video, Profile, Video transcript, Videos, Hashtag videos, Hashtag views and video count, Videos using a sound, Video search, Account search and 11 more                                                                                                          | 2             | 22        |
-| [YouTube](docs/youtube.md)           | Channel, Video, Channel videos, Channel Shorts, Channel live streams, Channel playlists, Channel community posts, Community post, Playlist videos, Video search and 13 more                                                                                               | 2             | 25        |
-| [Meta Ads](docs/meta-ads.md)         | Advertiser, Ad, Advertiser ads, Search ads, Advertiser suggestions, Search stored ads, Advertiser profile, Stored advertiser ads, Advertiser insights, Search advertisers and 1 more                                                                                      | 2             | 12        |
-| [LinkedIn](docs/linkedin.md)         | Person, Company, Post, Job, Member profile, Company with posts and stats, Open job count, Company jobs, Company people, Job search and 13 more                                                                                                                            | 4             | 26        |
-| [Xiaohongshu](docs/xiaohongshu.md)   | Creator, Note, Explore feed, Comment replies, Search suggestions, Note comments, Stored note, Stored creator and Stored creator's notes                                                                                                                                   | 2             | 11        |
-| [TikTok Shop](docs/tiktok-shop.md)   | TikTok Shop product search, TikTok Shop shop search, TikTok Shop category tree, TikTok Shop product, TikTok Shop product videos, TikTok Shop product creators, TikTok Shop shop, TikTok Shop shop products, TikTok Shop shop creators, TikTok Shop shop videos and 2 more | 0             | 12        |
-| [Facebook](docs/facebook.md)         | Page, Page photos, Page reels, Page events, Group posts, Post, Post comments, Comment replies, Video transcript, Event and 5 more                                                                                                                                         | 0             | 15        |
-| [Douyin](docs/douyin.md)             | Profile, Posts, Video, Comments, Similar videos, Douyin stored profile, Douyin stored posts and Douyin stored comments                                                                                                                                                    | 0             | 8         |
-| [X (Twitter)](docs/x-twitter.md)     | X (Twitter) tweet                                                                                                                                                                                                                                                         | 0             | 1         |
-| [Threads](docs/threads.md)           | Threads profile                                                                                                                                                                                                                                                           | 0             | 1         |
-| [Google Play](docs/google-play.md)   | Google Play app                                                                                                                                                                                                                                                           | 0             | 1         |
-| [Google News](docs/google-news.md)   | Google News search                                                                                                                                                                                                                                                        | 0             | 1         |
+| Network                                                                                                 | What you can read                                                                                                                                                                                                   | Typed methods | Endpoints |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------- |
+| [Instagram](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/instagram.md)                     | Creator, Post, Profile, Posts and reels, Story highlights, All story highlights, Post comments, Related accounts, Stories in a highlight, Profile from embed page and 29 more                                       | 2             | 40        |
+| [Instagram DM](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/instagram-dm.md)               | Send outreach and Check conversation                                                                                                                                                                                | 0             | 2         |
+| [TikTok](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/tiktok.md)                           | Creator, Video, Profile, Video transcript, Videos, Hashtag videos, Hashtag views and video count, Videos using a sound, Video search, Account search and 34 more                                                    | 2             | 45        |
+| [YouTube](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/youtube.md)                         | Channel, Video, Channel videos, Channel Shorts, Channel live streams, Channel playlists, Channel community posts, Community post, Playlist videos, Video search and 29 more                                         | 2             | 41        |
+| [Meta Ads](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/meta-ads.md)                       | Advertiser, Ad, Advertiser ads, Search ads, Advertiser suggestions, Ad reach and payer, Ad versions, Ad count, About an advertiser, Political ad targeting and 9 more                                               | 2             | 20        |
+| [TikTok Shop](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/tiktok-shop.md)                 | Product, Shop, Creator, TikTok Shop product search, TikTok Shop shop search, TikTok Shop category tree, TikTok Shop product, TikTok Shop product videos, TikTok Shop product creators, TikTok Shop shop and 13 more | 3             | 23        |
+| [LinkedIn](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/linkedin.md)                       | Person, Company, Post, Job, Member profile, Company with posts and stats, Open job count, Company jobs, Company by website, Company people and 15 more                                                              | 4             | 28        |
+| [Facebook](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/facebook.md)                       | Page, Post, Page photos, Page posts, Page reels, Page events, Group front page, Post comments, Comment replies, Video transcript and 31 more                                                                        | 2             | 43        |
+| [Threads](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/threads.md)                         | Person, Post, Profile, User posts, User replies, User reposts, User photos and videos, Post details, Post views, Post replies and 10 more                                                                           | 2             | 20        |
+| [X (Twitter)](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/x-twitter.md)                   | Person, Tweet, Tweet details, Tweet replies, Tweet thread, Tweet author, Profile, User tweets, Most liked tweets, User highlights and 21 more                                                                       | 2             | 31        |
+| [Xiaohongshu](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/xiaohongshu.md)                 | Creator, Note, Explore feed, Comment replies, Search suggestions, Hot searches, Note comments, Note transcript, Board notes, Search notes and 8 more                                                                | 2             | 20        |
+| [Douyin](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/douyin.md)                           | Creator, Video, Profile, Posts, Comments, Similar videos, Comment replies, Collection, Collections, Collection videos and 11 more                                                                                   | 2             | 22        |
+| [Google Ads](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/google-ads.md)                   | Advertiser ads, Ad, Advertiser, Advertiser search, Election ads, Election ad totals, Removed ads and Removed ad                                                                                                     | 0             | 8         |
+| [LinkedIn Ad Library](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/linkedin-ad-library.md) | Ad, Ad search, Company ads, Stored company ads and Stored ad                                                                                                                                                        | 0             | 5         |
+| [TikTok Ad Library](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/tiktok-ad-library.md)     | Top ads, Top ad, Top ad by second, Ad Library advertisers, Ad Library report and Ad Library totals                                                                                                                  | 0             | 6         |
+| [Google Play](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/google-play.md)                 | App reviews, Store charts, Search apps, Search suggestions, Developer's apps and Google Play app                                                                                                                    | 0             | 6         |
+| [Google News](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/google-news.md)                 | Google News search                                                                                                                                                                                                  | 0             | 1         |
 
 ### Tools
 
-| Tool                                                     | What it does                                                                                           | Typed methods | Endpoints |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------- | --------- |
-| [Web Search, Google and Bing](docs/web-search.md)        | Live Google and Bing organic results, in the DataForSEO response shape.                                | 0             | 4         |
-| [Creator Search, Find creators](docs/creator-search.md)  | Find creators in our index of profiles by words, niche, country, followers, engagement and brand work. | 0             | 2         |
-| [Contacts, Find emails](docs/contacts.md)                | Emails, handles, websites and phones of a creator or brand, each with the page we found it on.         | 0             | 2         |
-| [Datasets](docs/datasets.md)                             | Buy a list of creators or posts as CSV, JSON or NDJSON.                                                | 0             | 6         |
-| [Batch, Batch crawl API](docs/batch.md)                  | Run one call over a list of inputs as one job.                                                         | 0             | 10        |
-| [Track](docs/track.md)                                   | Run a batch on a schedule and keep every run, so a follower count becomes a series.                    | 0             | 7         |
-| [Crawl, Scrape a URL](docs/crawl.md)                     | Scrape any URL with `POST /v2/raw/crawl/web-scraping-api`.                                             | 0             | 1         |
-| [Crawl jobs, Job status and results](docs/crawl-jobs.md) | Check a job and download its results.                                                                  | 3             | 3         |
+| Tool                                                                                                          | What it does                                                                                               | Typed methods | Endpoints |
+| ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------- | --------- |
+| [Web Search, Google and Bing](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/web-search.md)        | Live Google and Bing organic results, one row per result.                                                  | 3             | 4         |
+| [Creator Search, Find creators](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/creator-search.md)  | Find creators and their posts in our index by words, niche, country, followers, engagement and brand work. | 0             | 3         |
+| [Contacts, Find emails](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/contacts.md)                | Emails, handles, websites and phones of a creator or brand, each with the page we found it on.             | 0             | 2         |
+| [Datasets](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/datasets.md)                             | Buy a list of creators or posts as CSV, JSON or NDJSON.                                                    | 0             | 6         |
+| [Files, Delete files](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/files.md)                     | Delete the files your calls saved to your workspace.                                                       | 0             | 1         |
+| [Batch, Batch crawl API](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/batch.md)                  | Run one call over a list of inputs as one job.                                                             | 0             | 10        |
+| [Track](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/track.md)                                   | Run a batch on a schedule and keep every run, so a follower count becomes a series.                        | 0             | 7         |
+| [Crawl, Scrape a URL](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/crawl.md)                     | Scrape any URL with `POST /v2/raw/crawl/web-scraping-api`.                                                 | 0             | 1         |
+| [Crawl jobs, Job status and results](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/crawl-jobs.md) | Check a job and download its results.                                                                      | 3             | 3         |
+| [Account, Balance, usage and billing](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/account.md)   | Read your organization's balance, usage and billing.                                                       | 0             | 6         |
 
 ## Typed methods
 
-| Method                         | Endpoint                        | Use it to                                         | Parts                                                                               |
-| ------------------------------ | ------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `client.instagram.creator()`   | `GET /v2/instagram/creator`     | Vet a creator's stats, posts and email            | account, posts, followers, following, email, ai, similar, tagged, highlights, about |
-| `client.instagram.post()`      | `GET /v2/instagram/post`        | Check how one post performed and who engaged      | post, comments, likers, views                                                       |
-| `client.tiktok.creator()`      | `GET /v2/tiktok/creator`        | Vet a creator's reach, videos and email           | account, posts, followers, following, email, playlists                              |
-| `client.tiktok.post()`         | `GET /v2/tiktok/post`           | Check how one video performed and why             | post, comments, transcript, related                                                 |
-| `client.youtube.creator()`     | `GET /v2/youtube/creator`       | Get a channel's videos, stats and contact email   | account, posts, shorts, lives, email, playlists                                     |
-| `client.youtube.post()`        | `GET /v2/youtube/post`          | Check a video's comments, transcript and sponsors | post, comments, transcript, sponsors                                                |
-| `client.meta_ads.advertiser()` | `GET /v2/meta_ads/advertiser`   | See every ad a brand runs on Meta                 | advertiser, ads                                                                     |
-| `client.meta_ads.ad()`         | `GET /v2/meta_ads/ad`           | Study one ad's copy, creative and countries       | ad                                                                                  |
-| `client.linkedin.person()`     | `GET /v2/linkedin/person`       | Research a decision maker before you pitch        | profile                                                                             |
-| `client.linkedin.company()`    | `GET /v2/linkedin/company`      | Research a company's posts, hiring and ads        | account, posts, jobs, job_count, ads, people                                        |
-| `client.linkedin.post()`       | `GET /v2/linkedin/post`         | See who reacted to one post                       | post, author                                                                        |
-| `client.linkedin.job()`        | `GET /v2/linkedin/job`          | Read one opening to spot buying signals           | job                                                                                 |
-| `client.xiaohongshu.creator()` | `GET /v2/xiaohongshu/creator`   | Vet a Xiaohongshu creator's reach and notes       | account                                                                             |
-| `client.xiaohongshu.note()`    | `GET /v2/xiaohongshu/note`      | Check how one note performed and who engaged      | note, comments                                                                      |
-| `client.jobs.get()`            | `GET /v1/jobs/{job_id}`         | Read a crawl job                                  |                                                                                     |
-| `client.jobs.results()`        | `GET /v1/jobs/{job_id}/results` | Read a crawl job's results                        |                                                                                     |
-| `client.jobs.cancel()`         | `POST /v1/jobs/{job_id}/cancel` | Stop a crawl job                                  |                                                                                     |
+| Method                         | Endpoint                        | Use it to                                         | Parts                                                                                                                            |
+| ------------------------------ | ------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `client.instagram.creator()`   | `GET /v2/instagram/creator`     | Vet a creator's stats, posts and email            | account, posts, followers, following, email, ai, similar, tagged, highlights, stories, about                                     |
+| `client.instagram.post()`      | `GET /v2/instagram/post`        | Check how one post performed and who engaged      | post, comments, likers, shares, views                                                                                            |
+| `client.tiktok.creator()`      | `GET /v2/tiktok/creator`        | Vet a creator's reach, videos and email           | account, posts, followers, following, email, playlists, reposts, stories, mentions, stats, live, collections, liked, transcripts |
+| `client.tiktok.post()`         | `GET /v2/tiktok/post`           | Check how one video performed and why             | post, comments, transcript, related                                                                                              |
+| `client.youtube.creator()`     | `GET /v2/youtube/creator`       | Get a channel's videos, stats and contact email   | account, posts, shorts, lives, email, stats, playlists, podcasts, releases, courses, featured_channels, community_posts, store   |
+| `client.youtube.post()`        | `GET /v2/youtube/post`          | Check a video's comments, transcript and sponsors | post, comments, related, live_chat, transcript, subtitles, sponsors                                                              |
+| `client.meta_ads.advertiser()` | `GET /v2/meta_ads/advertiser`   | See every ad a brand runs on Meta                 | advertiser, ads, about, targeting, ads_count, email                                                                              |
+| `client.meta_ads.ad()`         | `GET /v2/meta_ads/ad`           | Study one ad's copy, creative and countries       | ad, audience, products, versions                                                                                                 |
+| `client.tiktok_shop.product()` | `GET /v2/tiktok_shop/product`   | Check a product's price, sales and its sellers    | product, videos, creators                                                                                                        |
+| `client.tiktok_shop.shop()`    | `GET /v2/tiktok_shop/shop`      | Size up a shop from its saved data                | shop, products, creators, videos                                                                                                 |
+| `client.tiktok_shop.creator()` | `GET /v2/tiktok_shop/creator`   | See what a creator sells, from saved data         | creator, videos, email                                                                                                           |
+| `client.linkedin.person()`     | `GET /v2/linkedin/person`       | Research a decision maker before you pitch        | profile                                                                                                                          |
+| `client.linkedin.company()`    | `GET /v2/linkedin/company`      | Research a company's posts, hiring and ads        | account, posts, jobs, job_count, ads, people                                                                                     |
+| `client.linkedin.post()`       | `GET /v2/linkedin/post`         | Read a post and its first 10 comments             | post, author                                                                                                                     |
+| `client.linkedin.job()`        | `GET /v2/linkedin/job`          | Read one opening to spot buying signals           | job                                                                                                                              |
+| `client.facebook.page()`       | `GET /v2/facebook/page`         | Research a Page's followers, posts and events     | page, posts, reels, photos, events, videos, albums, tagged_photos, about, followers, following, email                            |
+| `client.facebook.post()`       | `GET /v2/facebook/post`         | Check one post and what people say                | post, comments, transcript, author, reactions, shares                                                                            |
+| `client.threads.creator()`     | `GET /v2/threads/creator`       | Vet a person's reach and posts on Threads         | account, posts, replies, reposts, media, email, about                                                                            |
+| `client.threads.post()`        | `GET /v2/threads/post`          | Check how one post did and who replied            | post, views, comments, thread, parents                                                                                           |
+| `client.x.creator()`           | `GET /v2/x/creator`             | Vet a person's reach and tweets on X              | account, posts, top_posts, highlights, similar                                                                                   |
+| `client.x.post()`              | `GET /v2/x/post`                | Check how one tweet did and who replied           | post, comments, thread, author, transcript, edits                                                                                |
+| `client.xiaohongshu.creator()` | `GET /v2/xiaohongshu/creator`   | Vet a Xiaohongshu creator's reach and notes       | account                                                                                                                          |
+| `client.xiaohongshu.note()`    | `GET /v2/xiaohongshu/note`      | Check how one note performed and who engaged      | note, comments                                                                                                                   |
+| `client.douyin.creator()`      | `GET /v2/douyin/creator`        | Vet a Douyin creator's reach and videos           | account, posts                                                                                                                   |
+| `client.douyin.post()`         | `GET /v2/douyin/post`           | Check how one video performed and who commented   | post, comments, related                                                                                                          |
+| `client.search.google()`       | `GET /v2/search/google`         | See who ranks on Google for a keyword             |                                                                                                                                  |
+| `client.search.bing()`         | `GET /v2/search/bing`           | See who ranks on Bing for a keyword               |                                                                                                                                  |
+| `client.search.duckduckgo()`   | `GET /v2/search/duckduckgo`     | See who ranks on DuckDuckGo for a keyword         |                                                                                                                                  |
+| `client.jobs.get()`            | `GET /v1/jobs/{job_id}`         | Read a crawl job                                  |                                                                                                                                  |
+| `client.jobs.results()`        | `GET /v1/jobs/{job_id}/results` | Read a crawl job's results                        |                                                                                                                                  |
+| `client.jobs.cancel()`         | `POST /v1/jobs/{job_id}/cancel` | Stop a crawl job                                  |                                                                                                                                  |
 
-[docs/README.md](docs/README.md) is the map of these pages, which describe version 0.6.1, and https://api.virev.ai/docs is the full API reference.
+## Example notebooks
+
+| Notebook                                                                                                                                              | What it shows                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [examples/01_quickstart.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/01_quickstart.ipynb)                                     | Get started with the Virev Python SDK                                                |
+| [examples/02_instagram_posts_and_comments.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/02_instagram_posts_and_comments.ipynb) | Instagram posts and comments with the Virev Python SDK                               |
+| [examples/03_tiktok_creator_and_video.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/03_tiktok_creator_and_video.ipynb)         | Read a TikTok creator and one of their videos                                        |
+| [examples/04_youtube_channel_and_video.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/04_youtube_channel_and_video.ipynb)       | Read a YouTube channel and one of its videos                                         |
+| [examples/05_linkedin_company_research.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/05_linkedin_company_research.ipynb)       | Research a company on LinkedIn with the Virev Python SDK                             |
+| [examples/06_meta_ads_library.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/06_meta_ads_library.ipynb)                         | Meta Ads: read a brand's ads from the Meta Ad Library                                |
+| [examples/07_more_endpoints_with_request.ipynb](https://github.com/sieu-n/virev-sdk-python/blob/main/examples/07_more_endpoints_with_request.ipynb)   | Call any endpoint with client.request: Google, TikTok Shop, Facebook and Xiaohongshu |
+
+[docs/README.md](https://github.com/sieu-n/virev-sdk-python/blob/main/docs/README.md) is the map of these pages, which describe version 0.7.0, and https://api.virev.ai/docs is the full API reference.
 
 <!-- sdk-docs:end -->
 
@@ -184,7 +215,7 @@ frame = virev.to_pandas(client.tiktok.creator_items("nike", followers=200))
 
 ## Read a long list as a job
 
-A count past the most one call answers runs that list as a crawl job. Its attribute is None, and `answer.crawl_jobs` names the job. When every part that answered became a job, the call answers 202 with that answer.
+A count past the most one call answers gives you the items that fit, and a crawl job reads the rest. The list's attribute holds those items, or is None when none came back, and `answer.crawl_jobs` names the job. When nothing but jobs came back, the call answers 202 with that answer. `auto_paging_iter()` and the `_items` methods yield the items that fit and then raise a `ValueError` that names the job. `next_page()` raises the same error.
 
 ```python
 answer = client.instagram.creator("nike", posts=5000)
@@ -198,7 +229,7 @@ The client does not wait for the job, so poll `jobs.get` at the pace you want. `
 
 ## Handle errors
 
-A non-2xx answer raises a `VirevError`, which has `status`, `code`, `message`, `request_id` and the raw `body`. Each common status has its own class.
+A non-2xx answer raises a `VirevError`, which has `status`, `code`, `message`, `request_id` and the raw `body`. Each common status has its own class. When a share link opens another kind than the call reads, `link_opens` says which, such as `account`; it is `None` on every other error.
 
 | Status | Class                      |
 | ------ | -------------------------- |
@@ -223,18 +254,30 @@ except VirevError as error:
     print(error.status, error.code, error.request_id)
 ```
 
-The client retries a 429, a 500, 502, 503 or 504, and a failed connection up to `max_retries` times (2 by default). It waits the `Retry-After` seconds when the answer has them, else 0.5 s, then 1 s, with some jitter. These answers are never billed, so a retry costs nothing. Pass `max_retries=0` to turn retries off.
+The client retries a 429, a 500, 502, 503 or 504, and a failed connection up to `max_retries` times (2 by default). It waits the `Retry-After` seconds when the answer has them, else 0.5 s, then 1 s, with some jitter. A failed read is never billed, and every retry of a POST sends the same `Idempotency-Key`, so a batch or dataset is bought once. A start the API could not confirm answers `billing_unconfirmed`: a 503 when the call has a key, which the client retries, and a 409 when it has none. Pass `max_retries=0` to turn retries off.
 
 ## Call any other route
 
-`client.request` calls any path, such as a `/v1` route, and returns the parsed JSON.
+`client.request` calls any path and returns the parsed JSON.
 
 ```python
-profile = client.request("GET", "/v1/instagram/profile", {"q": "nike"})
+profile = client.request("GET", "/v2/stored/instagram/profile", {"handle": "nike"})
 found = client.request(
     "POST",
-    "/v1/contacts/find/fast",
+    "/v2/contacts/find/fast",
     json={"handles": [{"platform": "instagram", "handle": "nike"}]},
+)
+```
+
+To repeat a batch or a dataset buy yourself, such as after a crash or a timeout, pass your own `idempotency_key`. The same key with the same order answers the first batch and is not charged again.
+
+```python
+order_id = "creators-2026-12-26"
+batch = client.request(
+    "POST",
+    "/v2/batch",
+    json={"endpoint": "/v2/instagram/creator", "inputs": ["nike", "adidas"]},
+    idempotency_key=order_id,
 )
 ```
 
@@ -251,17 +294,15 @@ from virev.types import InstagramCreatorResponse, InstagramPost
 `src/virev/_generated.py` is generated from `openapi.json`, a trimmed copy of the API's OpenAPI document. Do not edit it by hand. The methods' parts come from each subject's `x-parts` list, and the answer classes from its answer schema, so a new part or field needs only a new generation.
 
 ```sh
-cd packages/virev-sdk-python
 python3 scripts/generate.py                  # fetch the document VIREV_OPENAPI_URL names, trim it, regenerate
 python3 scripts/generate.py --from-snapshot  # regenerate from the committed openapi.json
 ```
 
-The tables between the `sdk-docs` markers in this README and every page under `docs/` are written from the same `openapi.json` in Virev's main repository, which keeps it once for both SDKs in `packages/virev-sdk-shared`, so edit it there.
+The tables between the `sdk-docs` markers in this README and every page under `docs/` are written from the same `openapi.json` in Virev's main repository, which keeps it once for both SDKs in `packages/virev-sdk-shared`, so edit it there. The answers in `tests/fixtures/answers.json` are invented from it, and the notebooks under `examples/` keep no outputs, so run a cell to see its answer.
 
 ## Run the tests
 
 ```sh
-cd packages/virev-sdk-python
 uv run --frozen pytest -q
 ```
 

@@ -14,7 +14,7 @@ client = Virev()  # reads VIREV_API_KEY
 
 ## Typed methods
 
-A list part past what one call answers runs as a crawl job. These three methods read and stop it.
+When a list goes past what one call answers, a crawl job reads the rest. These three methods read and stop it.
 
 | Method                        | Endpoint                        | What it does                        |
 | ----------------------------- | ------------------------------- | ----------------------------------- |

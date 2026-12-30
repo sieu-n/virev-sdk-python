@@ -16,7 +16,7 @@ client = Virev()  # reads VIREV_API_KEY
 
 | Endpoint                        | What it reads      | Use it to                               | Price                 |
 | ------------------------------- | ------------------ | --------------------------------------- | --------------------- |
-| `GET /v2/raw/crawl/google/news` | Google News search | Track news coverage of a brand or topic | $0.20 per 1,000 calls |
+| `GET /v2/raw/crawl/google/news` | Google News search | Track news coverage of a brand or topic | $0.21 per 1,000 calls |
 
 ```python
 data = client.request("GET", "/v2/raw/crawl/google/news", {"q": "influencer marketing"})

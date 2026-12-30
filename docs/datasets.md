@@ -16,14 +16,14 @@ client = Virev()  # reads VIREV_API_KEY
 
 `client.request` calls each of these with the same key, retries and errors, and returns the JSON answer.
 
-| Endpoint                                        | What it reads           | Use it to                           | Price |
-| ----------------------------------------------- | ----------------------- | ----------------------------------- | ----- |
-| `POST /v2/datasets/quote`                       | Quote a dataset         | Price a creator list before you buy | Free  |
-| `GET /v2/datasets`                              | List your datasets      | See every list you bought           | Free  |
-| `POST /v2/datasets`                             | Buy a dataset           | Buy a creator or post list          | Free  |
-| `GET /v2/datasets/{dataset_id}`                 | Get a dataset           | Check a list's progress and files   | Free  |
-| `POST /v2/datasets/{dataset_id}/stop`           | Stop a dataset          | Stop a list that is still filling   | Free  |
-| `GET /v2/datasets/{dataset_id}/files/{network}` | Download a dataset file | Download a bought list as a file    | Free  |
+| Endpoint                                        | What it reads           | Use it to                           | Price                         |
+| ----------------------------------------------- | ----------------------- | ----------------------------------- | ----------------------------- |
+| `POST /v2/datasets/quote`                       | Quote a dataset         | Price a creator list before you buy | No charge for the call itself |
+| `GET /v2/datasets`                              | List your datasets      | See every list you bought           | Free                          |
+| `POST /v2/datasets`                             | Buy a dataset           | Buy a creator or post list          | No charge for the call itself |
+| `GET /v2/datasets/{dataset_id}`                 | Get a dataset           | Check a list's progress and files   | Free                          |
+| `POST /v2/datasets/{dataset_id}/stop`           | Stop a dataset          | Stop a list that is still filling   | No charge for the call itself |
+| `GET /v2/datasets/{dataset_id}/files/{network}` | Download a dataset file | Download a bought list as a file    | Free                          |
 
 ```python
 data = client.request("POST", "/v2/datasets/quote", json={"platform": "instagram", "countries": ["Korea"], "niches": ["beauty"], "followers_min": 500000})

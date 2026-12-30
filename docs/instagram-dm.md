@@ -22,5 +22,5 @@ client = Virev()  # reads VIREV_API_KEY
 | `GET /v2/instagram/dm/conversations/{conversation_id}` | Check conversation | Read a creator's replies to your outreach | $0.50 per 1,000 calls  |
 
 ```python
-data = client.request("POST", "/v2/instagram/dm/outreach", json={"to": "nora.sorrerlow", "text": "Hi! We're Glow Lab, a clean skincare brand. We love your morning routine videos and would like to send you our new Vitamin C serum, with no strings attached. Can we ship it to you?", "client_token": "<client_token>"})
+data = client.request("POST", "/v2/instagram/dm/outreach", json={"to": "maya.caldmoor.skincare.and.studio", "text": "Hi! We're Glow Lab, a clean skincare brand. We love your morning routine videos and would like to send you our new Vitamin C serum, with no strings attached. Can we ship it to you?", "client_token": "<client_token>"})
 ```
